@@ -19,6 +19,7 @@
   --amber: #f2a93b;
   --teal: #4fb3a9;
   --nickel: #bdb6a8;
+  --plum: #b98ad1;
   --display: "Oswald", "Arial Narrow", "Helvetica Neue", sans-serif;
   --body: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   color-scheme: dark;
@@ -80,6 +81,61 @@ audio { width: 100%; margin-bottom: 10px; }
 .row.now { background: rgba(242, 169, 59, .1); }
 footer { font-size: .85rem; color: var(--muted); }
 footer p { margin: 0 0 6px; max-width: 65ch; }
+.tabs { display: flex; gap: 6px; background: var(--rosewood); border: 1px solid var(--grain); border-radius: 12px; padding: 4px; }
+.tab { flex: 1; font: 500 .95rem var(--body); color: var(--muted); background: transparent; border: 0; border-radius: 9px; padding: 10px 6px; cursor: pointer; min-height: 44px; }
+.tab[aria-selected="true"] { background: var(--amber); color: #2a1407; font-weight: 700; }
+.tab:focus-visible, .seg button:focus-visible, select:focus-visible, .shape:focus-visible, .tog:focus-within { outline: 3px solid var(--bone); outline-offset: 2px; }
+.view { display: flex; flex-direction: column; gap: 14px; }
+.view[hidden] { display: none; }
+.card { background: var(--rosewood); border: 1px solid var(--grain); border-radius: 14px; padding: 14px 16px; }
+.pickers { display: flex; flex-wrap: wrap; gap: 10px; }
+.pickers label { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; color: var(--muted); flex: 1 1 130px; }
+select { font: 500 1rem var(--body); color: var(--bone); background: var(--rosewood-deep); border: 1px solid var(--grain); border-radius: 10px; padding: 10px; min-height: 44px; }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font: 500 .9rem var(--body); color: var(--bone); background: transparent; border: 1px solid var(--grain); border-radius: 999px; padding: 8px 13px; min-height: 40px; cursor: pointer; }
+.seg button[aria-pressed="true"] { border-color: var(--amber); background: rgba(242,169,59,.16); }
+.seg button:disabled { opacity: .35; cursor: not-allowed; }
+.title { font-family: var(--display); font-weight: 600; font-size: 2.6rem; line-height: 1.05; color: var(--amber); }
+.title small { font-size: .45em; color: var(--muted); font-weight: 400; margin-left: .3em; }
+.why { margin: 8px 0 0; max-width: 62ch; }
+.togs { display: flex; flex-wrap: wrap; gap: 8px 14px; font-size: .88rem; color: var(--muted); margin-top: 10px; }
+.tog { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.tog input { width: 18px; height: 18px; accent-color: var(--amber); }
+.neck2 { display: block; width: 100%; height: auto; }
+#sNeck, #cNeck { min-width: 560px; }
+.scroll { overflow-x: auto; }
+.shapes { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.shape { text-align: left; font: inherit; color: var(--bone); background: transparent; border: 1px solid var(--grain); border-radius: 10px; padding: 8px 10px; cursor: pointer; }
+.shape b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.15rem; letter-spacing: .03em; font-variant-numeric: tabular-nums; }
+.shape span { font-size: .8rem; color: var(--muted); }
+.shape[aria-pressed="true"] { border-color: var(--amber); background: rgba(242,169,59,.12); }
+.quiz { display: flex; flex-direction: column; gap: 10px; }
+#qPrompt { font-family: var(--display); font-weight: 500; font-size: 1.6rem; line-height: 1.2; }
+#qPrompt em { font-style: normal; color: var(--amber); }
+#qFeed { min-height: 1.45em; }
+#qFeed.ok { color: var(--teal); font-weight: 700; }
+.qrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.qrow .btn { flex: 1 1 140px; }
+#qScore { font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+pre.tab-out { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: var(--bone); white-space: pre; padding: 4px 0 8px; }
+.tabhead { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.small-btn { font: 500 .9rem var(--body); color: var(--bone); background: transparent; border: 1px solid var(--amber); border-radius: 10px; padding: 8px 14px; min-height: 40px; cursor: pointer; }
+.degrees { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+#nPrompt { font-family: var(--display); font-weight: 500; font-size: 1.6rem; line-height: 1.2; }
+#nPrompt em { font-style: normal; color: var(--amber); }
+#nFeed { min-height: 1.45em; }
+#nFeed.ok { color: var(--teal); font-weight: 700; }
+#nFeed.bad { color: var(--amber); }
+.answers { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; }
+.answers button { font: 600 1.15rem var(--display); color: var(--bone); background: var(--rosewood-deep); border: 1px solid var(--grain); border-radius: 10px; min-height: 52px; cursor: pointer; }
+.answers button:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+.answers button.right { background: var(--teal); color: #10201e; border-color: var(--teal); }
+.answers button.wrong { border-color: var(--amber); color: var(--amber); }
+.stats { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.stat { border: 1px solid var(--grain); border-radius: 8px; padding: 6px 4px; text-align: center; font-size: .78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.stat b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--bone); }
+.stat.weak { border-color: var(--amber); }
+@media (max-width: 420px) { .answers { grid-template-columns: repeat(4, minmax(0, 1fr)); } .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 </style>
 </head>
 <body>
@@ -88,6 +144,13 @@ footer p { margin: 0 0 6px; max-width: 65ch; }
     <h1>Fretboard <span>Ear</span></h1>
     <span class="pill" id="pill"><i></i><span id="status">Example reading</span></span>
   </header>
+  <nav class="tabs" role="tablist" aria-label="Tools">
+    <button class="tab" role="tab" id="tab-listen" aria-controls="view-listen" aria-selected="true" type="button">Listen</button>
+    <button class="tab" role="tab" id="tab-chords" aria-controls="view-chords" aria-selected="false" type="button">Chord tones</button>
+    <button class="tab" role="tab" id="tab-scales" aria-controls="view-scales" aria-selected="false" type="button">Scales &amp; tabs</button>
+    <button class="tab" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" type="button">Note quiz</button>
+  </nav>
+  <div class="view" id="view-listen" role="tabpanel" aria-labelledby="tab-listen">
 
   <section class="readout" aria-live="polite">
     <div id="big">Bm</div>
@@ -127,6 +190,117 @@ footer p { margin: 0 0 6px; max-width: 65ch; }
     <p>Single notes read fastest. A chord needs a moment of ringing before it gets a name, and the name is a best guess from the notes heard.</p>
     <p>Sound alone cannot tell which string a note came from, so the neck shows every place that note lives.</p>
   </footer>
+  </div>
+
+  <div class="view" id="view-chords" role="tabpanel" aria-labelledby="tab-chords" hidden>
+    <section class="card">
+      <div class="pickers">
+        <label for="cRoot">Root<select id="cRoot"></select></label>
+        <label for="cQual">Chord type<select id="cQual"></select></label>
+      </div>
+    </section>
+    <section class="card">
+      <div class="title" id="cTitle">C<small>major</small></div>
+      <div class="chips" id="cChips"></div>
+      <p class="why" id="cWhy"></p>
+      <div class="togs" id="cTogs"></div>
+    </section>
+    <section class="neck">
+      <div class="scroll"><svg class="neck2" id="cNeck" viewBox="0 0 458 172" role="img" aria-label="Neck showing every root, 3rd and 5th of the chord"></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--amber)"></i>Root</span>
+        <span><i style="background:var(--teal)"></i>3rd</span>
+        <span><i style="background:var(--bone)"></i>5th</span>
+        <span><i style="background:var(--plum)"></i>7th</span>
+      </div>
+    </section>
+    <section class="card">
+      <h2>Grab it on three strings</h2>
+      <div class="shapes" id="cShapes"></div>
+      <p class="why" id="cShapesNote" style="color:var(--muted);font-size:.88rem"></p>
+    </section>
+    <section class="card quiz">
+      <h2>Chord tone quiz</h2>
+      <div id="qPrompt">Press Start, then play the note it asks for.</div>
+      <div id="qFeed"></div>
+      <div class="qrow">
+        <button class="btn primary" id="qStart" type="button">Start quiz</button>
+        <button class="btn" id="qSkip" type="button">Skip</button>
+      </div>
+      <div class="togs">
+        <label class="tog"><input type="checkbox" id="qHint">Show the answer on the neck</label>
+        <label class="tog"><input type="checkbox" id="qAny">Any chord (not just the one picked above)</label>
+      </div>
+      <div id="qScore">Uses the microphone, like the Listen tab.</div>
+    </section>
+  </div>
+
+  <div class="view" id="view-scales" role="tabpanel" aria-labelledby="tab-scales" hidden>
+    <section class="card">
+      <div class="pickers">
+        <label for="sKey">Key<select id="sKey"></select></label>
+        <label for="sScale">Scale<select id="sScale"></select></label>
+      </div>
+      <div class="togs" style="flex-direction:column;align-items:stretch;gap:8px">
+        <div><div style="margin-bottom:4px">Pattern</div><div class="seg" id="sPattern"></div></div>
+        <div><div style="margin-bottom:4px">Position</div><div class="seg" id="sPos"></div></div>
+        <div><div style="margin-bottom:4px">Direction</div><div class="seg" id="sDir"></div></div>
+      </div>
+    </section>
+    <section class="card">
+      <div class="title" id="sTitle">A<small>minor pentatonic</small></div>
+      <div class="degrees chips" id="sDeg"></div>
+    </section>
+    <section class="neck">
+      <div class="scroll"><svg class="neck2" id="sNeck" viewBox="0 0 458 172" role="img" aria-label="Neck showing the scale, with the chosen position highlighted"></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--amber)"></i>Root</span>
+        <span><i style="background:var(--teal)"></i>Scale notes in this position</span>
+        <span><i style="border:1.5px solid var(--muted)"></i>Same scale, other positions</span>
+        <label class="tog" style="margin-left:auto"><input type="checkbox" id="sIv">Show intervals</label>
+      </div>
+    </section>
+    <section class="card">
+      <div class="tabhead"><h2 id="sTabTitle">Tab</h2><button class="small-btn" id="sCopy" type="button">Copy tab</button></div>
+      <div class="scroll"><pre class="tab-out" id="sTab"></pre></div>
+      <p class="why" id="sTabNote" style="color:var(--muted);font-size:.88rem"></p>
+    </section>
+  </div>
+
+  <div class="view" id="view-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <section class="card">
+      <div class="togs" style="flex-direction:column;align-items:stretch;gap:8px;margin-top:0">
+        <div><div style="margin-bottom:4px">Mode</div><div class="seg" id="nMode"></div></div>
+        <div><div style="margin-bottom:4px">Strings</div><div class="seg" id="nStrings"></div></div>
+        <div><div style="margin-bottom:4px">Frets</div><div class="seg" id="nFrets"></div></div>
+        <div class="togs" style="margin-top:2px">
+          <label class="tog"><input type="checkbox" id="nNat">Natural notes only (no sharps or flats)</label>
+          <label class="tog"><input type="checkbox" id="nTimed">60-second round</label>
+        </div>
+      </div>
+    </section>
+    <section class="card quiz">
+      <div id="nPrompt">Press Start.</div>
+      <div id="nFeed"></div>
+      <div id="nTime" style="font-variant-numeric:tabular-nums;color:var(--muted);font-size:.88rem"></div>
+    </section>
+    <section class="neck">
+      <div class="scroll"><svg class="neck2" id="nNeck" viewBox="0 0 458 172" role="img" aria-label="Neck with the quiz note marked"></svg></div>
+    </section>
+    <section class="card" id="nAnsCard">
+      <div class="answers" id="nAns"></div>
+    </section>
+    <section class="controls">
+      <button class="btn primary" id="nStart" type="button">Start</button>
+      <button class="btn" id="nSkip" type="button">Skip</button>
+    </section>
+    <section class="card">
+      <div class="tabhead"><h2>Your notes</h2><button class="small-btn" id="nReset" type="button">Reset stats</button></div>
+      <div id="nStats" class="stats"></div>
+      <p class="why" style="color:var(--muted);font-size:.88rem">Notes you miss or answer slowly come up more often. Stats stay on this device.</p>
+    </section>
+  </div>
+
 </main>
 
 <script>
@@ -359,6 +533,7 @@ const DSP = (() => {
 
   let lastKey = null;
   function render(r) {
+    lastShown = r;
     if (r.level != null) $('lvl').style.width = Math.max(0, Math.min(100, (20 * Math.log10(r.level + 1e-7) + 80) * 1.6)) + '%';
     const tuned = r.type === 'note' && r.cents != null;
     $('tuner').classList.toggle('on', tuned);
@@ -392,6 +567,7 @@ const DSP = (() => {
   const setStatus = (t, live) => { $('status').textContent = t; $('pill').classList.toggle('live', !!live); };
   const say = (t, warn) => { $('msg').textContent = t; $('msg').classList.toggle('warn', !!warn); };
 
+  let onReading = null, lastShown = null;
   // Live listening
   const AC = window.AudioContext || window.webkitAudioContext;
   let ctx = null, stream = null, analyser = null, srcNode = null, mute = null, micName = '', lastDiag = 0, raf = 0, st = null, t0 = 0, lastRun = 0, wake = null;
@@ -441,6 +617,7 @@ const DSP = (() => {
       const raw = DSP.analyze(buf, ctx.sampleRate, st), r = DSP.settle(st, raw);
       r.level = raw.level;
       render(r);
+      if (onReading) onReading(r);
       if (r.key !== prev) {
         prev = r.key;
         if (r.type !== 'silent') { rows.unshift({ t: (now - t0) / 1000, res: r }); if (rows.length > 40) rows.pop(); drawTrail(0); }
@@ -494,6 +671,429 @@ const DSP = (() => {
     render(i >= 0 ? rows[i].res : { type: 'silent', key: 's' });
     document.querySelectorAll('.row').forEach((b, j) => b.classList.toggle('now', j === i));
   });
+
+
+  // ---------- Shared music helpers for the Chord tones and Scales tabs ----------
+  const LETTERS = 'CDEFGAB', NATPC = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const ROOTS = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+  const ALTROOT = { 'C#': 'Db', 'F#': 'Gb', 'G#': 'Ab', 'Eb': 'D#', 'Bb': 'A#' };
+  const MAJREF = { 1: 0, 2: 2, 3: 4, 4: 5, 5: 7, 6: 9, 7: 11 };
+  const pcOf = n => (NATPC[n[0]] + [...n.slice(1)].reduce((a, ch) => a + (ch === '#' ? 1 : -1), 0) + 12) % 12;
+  const pretty = n => n.replace(/#/g, '♯').replace(/b/g, '♭');
+  function spellOne(root, semi, deg) {
+    const L = LETTERS[(LETTERS.indexOf(root[0]) + deg - 1) % 7];
+    let d = ((pcOf(root) + semi - NATPC[L]) % 12 + 12) % 12; if (d > 6) d -= 12;
+    return L + (d > 0 ? '#'.repeat(d) : 'b'.repeat(-d));
+  }
+  const oddness = names => names.reduce((a, n) => a + (n.length > 2 ? 2 : ['B#', 'E#', 'Cb', 'Fb'].includes(n) ? 1 : 0), 0);
+  // Spell a set of [semitone, degree] pairs, switching to the other name for the root if that reads more cleanly.
+  function spellSet(rootName, set) {
+    const a = set.map(([s, d]) => spellOne(rootName, s, d));
+    const alt = ALTROOT[rootName];
+    if (alt) { const b = set.map(([s, d]) => spellOne(alt, s, d)); if (oddness(b) < oddness(a)) return { root: alt, names: b }; }
+    return { root: rootName, names: a };
+  }
+  const ivLabel = (semi, deg) => deg === 1 ? 'R' : (semi < MAJREF[deg] ? 'b' : semi > MAJREF[deg] ? '#' : '') + deg;
+
+  // A 15-fret neck in the same style as the Listen tab
+  const F15 = 15, NW = NUT + F15 * FW + 8;
+  function makeNeck(svg) {
+    const add = (t, a, x) => svg.appendChild(el(t, a, x));
+    add('rect', { x: NUT, y: Y0 - 8, width: F15 * FW, height: 5 * SG + 16, rx: 3, fill: '#3a221a' });
+    for (const f of [3, 5, 7, 9, 15]) add('circle', { cx: fretX(f), cy: Y0 + 2.5 * SG, r: 4, fill: '#5a3a2c' });
+    for (const y of [1.5, 3.5]) add('circle', { cx: fretX(12), cy: Y0 + y * SG, r: 4, fill: '#5a3a2c' });
+    add('rect', { x: NUT - 3, y: Y0 - 8, width: 4, height: 5 * SG + 16, fill: '#f1e6d3' });
+    for (let f = 1; f <= F15; f++) {
+      add('line', { x1: NUT + f * FW, x2: NUT + f * FW, y1: Y0 - 8, y2: Y0 + 5 * SG + 8, stroke: '#bdb6a8', 'stroke-width': 1.5 });
+      add('text', { x: fretX(f), y: 166, 'text-anchor': 'middle', 'font-size': 9, fill: '#b89f88', 'font-family': 'DM Sans, sans-serif' }, f);
+    }
+    for (let s = 0; s < 6; s++) {
+      add('line', { x1: NUT, x2: NUT + F15 * FW, y1: Y0 + s * SG, y2: Y0 + s * SG, stroke: '#d8cdb8', 'stroke-width': 0.7 + s * 0.28 });
+      add('text', { x: 17, y: Y0 + s * SG + 3.5, 'text-anchor': 'middle', 'font-size': 10, fill: '#7d6453', 'font-family': 'DM Sans, sans-serif' }, 'EBGDAE'[s]);
+    }
+    const g = el('g', {}); svg.appendChild(g); return g;
+  }
+  // s: 0 = high e ... 5 = low E (same as OPEN)
+  function putDot(g, s, f, label, fill, txt, opts = {}) {
+    const x = fretX(f), y = Y0 + s * SG, r = opts.r || 10;
+    g.appendChild(el('circle', { cx: x, cy: y, r, fill, stroke: opts.stroke || '#1a100e', 'stroke-width': 1.5, opacity: opts.op == null ? 1 : opts.op }));
+    if (label) g.appendChild(el('text', { x, y: y + 3.2, 'text-anchor': 'middle', 'font-size': label.length > 2 ? 7.5 : 9, 'font-weight': 700, fill: txt, opacity: opts.op == null ? 1 : opts.op, 'font-family': 'DM Sans, sans-serif' }, label));
+  }
+  const fillOpts = (sel, opts) => { sel.innerHTML = opts.map(([v, t]) => '<option value="' + v + '">' + esc(t) + '</option>').join(''); };
+  const seg = (box, items, cur, onPick) => {
+    box.innerHTML = items.map(it => '<button type="button" data-v="' + it.v + '" aria-pressed="' + (it.v === cur) + '"' + (it.off ? ' disabled' : '') + '>' + esc(it.t) + '</button>').join('');
+    box.onclick = e => { const b = e.target.closest('button'); if (b && !b.disabled) onPick(b.dataset.v); };
+  };
+
+  // ---------- Tabs ----------
+  const tabs = ['listen', 'chords', 'scales', 'quiz'];
+  function showTab(name) {
+    tabs.forEach(t => { $('tab-' + t).setAttribute('aria-selected', t === name); $('view-' + t).hidden = t !== name; });
+    try { location.hash = name === 'listen' ? '' : name; } catch (e) {}
+  }
+  tabs.forEach((t, i) => {
+    $('tab-' + t).addEventListener('click', () => showTab(t));
+    $('tab-' + t).addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; showTab(n); $('tab-' + n).focus(); } });
+  });
+
+  // ---------- Chord tones ----------
+  const QUALS = {
+    maj: { name: 'major', sfx: '', set: [[0, 1], [4, 3], [7, 5]] },
+    min: { name: 'minor', sfx: 'm', set: [[0, 1], [3, 3], [7, 5]] },
+    dom7: { name: 'dominant 7th', sfx: '7', set: [[0, 1], [4, 3], [7, 5], [10, 7]] },
+    maj7: { name: 'major 7th', sfx: 'maj7', set: [[0, 1], [4, 3], [7, 5], [11, 7]] },
+    min7: { name: 'minor 7th', sfx: 'm7', set: [[0, 1], [3, 3], [7, 5], [10, 7]] },
+    dim: { name: 'diminished', sfx: 'dim', set: [[0, 1], [3, 3], [6, 5]] }
+  };
+  const ROLECOL = { 1: ['#f2a93b', '#1a100e'], 3: ['#4fb3a9', '#1a100e'], 5: ['#f1e6d3', '#1a100e'], 7: ['#b98ad1', '#1a100e'] };
+  const ROLEWORD = { R: 'root', '3': 'major 3rd', b3: 'minor 3rd', '5': '5th', b5: 'flat 5th', b7: 'flat 7th', '7': 'major 7th' };
+  fillOpts($('cRoot'), ROOTS.map((r, i) => [i, ALTROOT[r] && ['C#', 'F#', 'G#'].includes(r) ? r + ' / ' + ALTROOT[r] : r]));
+  fillOpts($('cQual'), Object.entries(QUALS).map(([k, q]) => [k, q.name]));
+  $('cRoot').value = 0; $('cQual').value = 'maj';
+  const cShow = { 1: true, 3: true, 5: true, 7: true };
+  let cNames = false, cShape = -1, quizTarget = null;
+  const cG = makeNeck($('cNeck'));
+
+  function chordInfo(rootIdx, qk) {
+    const q = QUALS[qk], sp = spellSet(ROOTS[rootIdx], q.set);
+    const tones = q.set.map(([s, d], i) => ({ semi: s, deg: d, iv: ivLabel(s, d), name: sp.names[i], pc: (rootIdx + s) % 12 }));
+    return { q, root: sp.root, label: sp.root + q.sfx, tones, rootPc: rootIdx };
+  }
+  function whyText(c) {
+    const t = Object.fromEntries(c.tones.map(x => [x.deg, x]));
+    const n = x => pretty(x.name);
+    if (c.q === QUALS.maj) return 'The 3rd (' + n(t[3]) + ') is what makes it major. Lower it one fret to ' + pretty(spellOne(c.root, 3, 3)) + ' and you get ' + pretty(c.root) + ' minor. The root and 5th stay put.';
+    if (c.q === QUALS.min) return 'The minor 3rd (' + n(t[3]) + ') gives it the sad sound. Raise it one fret to ' + pretty(spellOne(c.root, 4, 3)) + ' and you get ' + pretty(c.root) + ' major.';
+    if (c.q === QUALS.dom7) return 'A major chord plus the flat 7th (' + n(t[7]) + '). That 7th wants to move, which is why this chord pulls toward ' + pretty(spellOne(c.root, 5, 4)) + '.';
+    if (c.q === QUALS.maj7) return 'A major chord plus the major 7th (' + n(t[7]) + '), one fret below the root. Soft and dreamy rather than bluesy.';
+    if (c.q === QUALS.min7) return 'A minor chord plus the flat 7th (' + n(t[7]) + '). Mellow, and common in soul and R&B.';
+    return 'Both the 3rd (' + n(t[3]) + ') and the 5th (' + n(t[5]) + ') are lowered. Tense, and usually leads somewhere.';
+  }
+  // Every compact three-string grip of the triad on the top and middle string sets
+  function triadShapes(c) {
+    const tri = c.tones.filter(t => t.deg !== 7);
+    if (tri.length !== 3) return [];
+    const sets = [[[2, 1, 0], 'G B e'], [[3, 2, 1], 'D G B']];
+    const out = [];
+    for (const [strs, nm] of sets) {
+      const opts = strs.map(s => { const a = []; for (let f = 0; f <= F15; f++) { const t = tri.find(x => x.pc === (OPEN[s] + f) % 12); if (t) a.push({ f, t }); } return a; });
+      for (const a of opts[0]) for (const b of opts[1]) for (const d of opts[2]) {
+        const fs = [a.f, b.f, d.f], used = new Set([a.t.deg, b.t.deg, d.t.deg]);
+        if (used.size < 3 || Math.max(...fs) - Math.min(...fs) > 3) continue;
+        if (fs.some(f => f === 0) && Math.max(...fs) > 4) continue;
+        const bass = a.t.deg, inv = bass === 1 ? 'root in the bass' : bass === 3 ? '3rd in the bass' : '5th in the bass';
+        out.push({ nm, strs, fs, notes: [a.t, b.t, d.t], inv, lo: Math.min(...fs) });
+      }
+    }
+    return out.sort((x, y) => x.nm.localeCompare(y.nm) * -1 || x.lo - y.lo);
+  }
+  function drawChord() {
+    const c = chordInfo(+$('cRoot').value, $('cQual').value);
+    $('cTitle').innerHTML = esc(pretty(c.label)) + '<small>' + esc(pretty(c.root) + ' ' + c.q.name) + '</small>';
+    $('cChips').innerHTML = c.tones.map(t => '<span class="chip ' + (t.deg === 1 ? 'root' : '') + '"><b>' + esc(pretty(t.name)) + '</b>' + esc(ROLEWORD[t.iv] || t.iv) + '</span>').join('');
+    $('cWhy').textContent = whyText(c);
+    const hasSev = c.tones.some(t => t.deg === 7);
+    $('cTogs').innerHTML = [[1, 'Root'], [3, '3rd'], [5, '5th']].concat(hasSev ? [[7, '7th']] : []).map(([d, t]) => '<label class="tog"><input type="checkbox" data-d="' + d + '"' + (cShow[d] ? ' checked' : '') + '>' + t + '</label>').join('') + '<label class="tog"><input type="checkbox" id="cNm"' + (cNames ? ' checked' : '') + '>Note names</label>';
+    const shapes = triadShapes(c);
+    if (cShape >= shapes.length) cShape = -1;
+    $('cShapes').innerHTML = shapes.map((s, i) => '<button type="button" class="shape" data-i="' + i + '" aria-pressed="' + (i === cShape) + '"><b>' + s.fs.join('-') + '</b><span>' + s.nm + ', ' + s.inv + '</span></button>').join('');
+    $('cShapesNote').textContent = shapes.length ? 'Frets are listed low string to high. Tap one to see it on the neck; tap again to show the whole neck.' : 'Seventh chords have four notes, so they need four strings. Try the E and A barre shapes from your Movable Chord Shapes sheet.';
+    cG.textContent = '';
+    const pick = cShape >= 0 ? shapes[cShape] : null;
+    const target = quizTarget && $('qHint').checked ? quizTarget : null;
+    for (let s = 0; s < 6; s++) for (let f = 0; f <= F15; f++) {
+      const pc = (OPEN[s] + f) % 12;
+      if (target) { if (pc === target.pc) putDot(cG, s, f, pretty(target.name), ROLECOL[target.deg][0], ROLECOL[target.deg][1]); continue; }
+      const t = c.tones.find(x => x.pc === pc); if (!t || !cShow[t.deg]) continue;
+      const inShape = !pick || pick.strs.some((ss, k) => ss === s && pick.fs[k] === f);
+      putDot(cG, s, f, cNames ? pretty(t.name) : t.iv, ROLECOL[t.deg][0], ROLECOL[t.deg][1], { op: inShape ? 1 : 0.16 });
+    }
+  }
+  $('cRoot').addEventListener('change', () => { cShape = -1; drawChord(); if (quizOn && !$('qAny').checked) nextQ(); });
+  $('cQual').addEventListener('change', () => { cShape = -1; drawChord(); if (quizOn && !$('qAny').checked) nextQ(); });
+  $('cTogs').addEventListener('change', e => { const d = e.target.dataset.d; if (d) cShow[d] = e.target.checked; if (e.target.id === 'cNm') cNames = e.target.checked; drawChord(); });
+  $('cShapes').addEventListener('click', e => { const b = e.target.closest('.shape'); if (!b) return; cShape = cShape === +b.dataset.i ? -1 : +b.dataset.i; drawChord(); });
+
+  // Quiz: names a chord tone, listens for it
+  let quizOn = false, qChord = null, qRight = 0, qTries = 0, qStreak = 0, qJudged = '', qTimer = 0;
+  function nextQ() {
+    clearTimeout(qTimer);
+    const any = $('qAny').checked;
+    const rootIdx = any ? Math.floor(Math.random() * 12) : +$('cRoot').value;
+    const qk = any ? ['maj', 'min', 'maj', 'min', 'dom7', 'min7'][Math.floor(Math.random() * 6)] : $('cQual').value;
+    qChord = chordInfo(rootIdx, qk);
+    const pool = qChord.tones.filter(t => t.deg !== 1 || Math.random() < 0.4);
+    const prev = quizTarget; let t;
+    do { t = pool[Math.floor(Math.random() * pool.length)]; } while (pool.length > 1 && prev && t.pc === prev.pc);
+    quizTarget = t; qJudged = '';
+    const word = t.deg === 1 ? 'root' : ROLEWORD[t.iv];
+    $('qPrompt').innerHTML = 'Play the <em>' + esc(word) + '</em> of <em>' + esc(pretty(qChord.label)) + '</em>';
+    $('qFeed').textContent = ''; $('qFeed').className = '';
+    drawChord();
+  }
+  function score() { $('qScore').textContent = qRight + ' right of ' + qTries + (qStreak > 1 ? ', streak ' + qStreak : ''); }
+  onReading = r => {
+    if (!quizOn || !quizTarget) return;
+    if (r.type === 'silent') { qJudged = ''; return; }
+    if (r.type !== 'note' || r.key === qJudged) return;
+    qJudged = r.key;
+    const heard = r.midi % 12;
+    if (heard === quizTarget.pc) {
+      qRight++; qTries++; qStreak++; score();
+      $('qFeed').textContent = 'Yes! ' + pretty(quizTarget.name) + ' is the ' + (quizTarget.deg === 1 ? 'root' : ROLEWORD[quizTarget.iv]) + ' of ' + pretty(qChord.label) + '.';
+      $('qFeed').className = 'ok';
+      quizTarget = null; drawChord();
+      qTimer = setTimeout(() => { if (quizOn) nextQ(); }, 1400);
+    } else {
+      qTries++; qStreak = 0; score();
+      const other = qChord.tones.find(t => t.pc === heard);
+      $('qFeed').textContent = 'That was ' + NAMES[heard] + (other ? ', the ' + (other.deg === 1 ? 'root' : ROLEWORD[other.iv]) + ' of this chord' : ', not in ' + pretty(qChord.label)) + '. Try again.';
+      $('qFeed').className = '';
+    }
+  };
+  $('qStart').addEventListener('click', async () => {
+    if (quizOn) { quizOn = false; quizTarget = null; clearTimeout(qTimer); $('qStart').textContent = 'Start quiz'; $('qPrompt').textContent = 'Quiz stopped.'; drawChord(); return; }
+    if (!ctx) await startLive();
+    if (!ctx) { $('qFeed').textContent = $('msg').textContent; return; }
+    quizOn = true; qRight = qTries = qStreak = 0; score();
+    $('qStart').textContent = 'Stop quiz';
+    nextQ();
+  });
+  $('qSkip').addEventListener('click', () => { if (quizOn) { qStreak = 0; nextQ(); } });
+  $('qHint').addEventListener('change', drawChord);
+  drawChord();
+
+  // ---------- Scales and tabs ----------
+  const SCALES = {
+    major: ['Major', [[0, 1], [2, 2], [4, 3], [5, 4], [7, 5], [9, 6], [11, 7]]],
+    minor: ['Natural minor', [[0, 1], [2, 2], [3, 3], [5, 4], [7, 5], [8, 6], [10, 7]]],
+    majpent: ['Major pentatonic', [[0, 1], [2, 2], [4, 3], [7, 5], [9, 6]]],
+    minpent: ['Minor pentatonic', [[0, 1], [3, 3], [5, 4], [7, 5], [10, 7]]],
+    blues: ['Blues', [[0, 1], [3, 3], [5, 4], [6, 5], [7, 5], [10, 7]]],
+    dorian: ['Dorian', [[0, 1], [2, 2], [3, 3], [5, 4], [7, 5], [9, 6], [10, 7]]],
+    mixo: ['Mixolydian', [[0, 1], [2, 2], [4, 3], [5, 4], [7, 5], [9, 6], [10, 7]]],
+    harm: ['Harmonic minor', [[0, 1], [2, 2], [3, 3], [5, 4], [7, 5], [8, 6], [11, 7]]]
+  };
+  const LOW = [40, 45, 50, 55, 59, 64];          // low E to high e
+  const TABNAME = ['E', 'A', 'D', 'G', 'B', 'e'];
+  fillOpts($('sKey'), ROOTS.map((r, i) => [i, ALTROOT[r] ? r + ' / ' + ALTROOT[r] : r]));
+  fillOpts($('sScale'), Object.entries(SCALES).map(([k, v]) => [k, v[0]]));
+  $('sKey').value = 9; $('sScale').value = 'minpent';
+  let sPattern = 'box', sPos = null, sDir = 'up', sIv = false;
+  const sG = makeNeck($('sNeck'));
+
+  function scaleInfo() {
+    const ki = +$('sKey').value, [title, set] = SCALES[$('sScale').value];
+    const sp = spellSet(ROOTS[ki], set);
+    const tones = set.map(([s, d], i) => ({ pc: (ki + s) % 12, name: sp.names[i], iv: ivLabel(s, d), deg: d }));
+    return { ki, title, set, root: sp.root, tones };
+  }
+  // Ascending pitches of the scale from a start pitch
+  function pitchesFrom(info, start, count) {
+    const out = []; for (let p = start; out.length < count && p < 100; p++) if (info.tones.some(t => t.pc === p % 12)) out.push(p);
+    return out;
+  }
+  function positions(info) {
+    const starts = [];
+    for (let f = 0; f <= 11; f++) if (info.tones.some(t => t.pc === (LOW[0] + f) % 12)) starts.push(f);
+    return starts.map(f0 => {
+      const notes = [];
+      if (sPattern === '3nps') {
+        const ps = pitchesFrom(info, LOW[0] + f0, 18);
+        ps.forEach((p, i) => { const s = Math.floor(i / 3); notes.push({ s, f: p - LOW[s], p }); });
+      } else {
+        const span = info.tones.length <= 6 ? 3 : 4, lim = f0 + span;
+        let s = 0;
+        for (const p of pitchesFrom(info, LOW[0] + f0, 40)) {
+          while (s < 6 && p - LOW[s] > lim) s++;
+          if (s > 5) break;
+          notes.push({ s, f: p - LOW[s], p });
+        }
+      }
+      const fs = notes.map(n => n.f);
+      return { f0, notes, lo: Math.min(...fs), hi: Math.max(...fs) };
+    });
+  }
+  function tabText(seq, info) {
+    const order = [5, 4, 3, 2, 1, 0];
+    const lines = order.map(s => TABNAME[s] + '|-');
+    let names = '   ';
+    for (const n of seq) {
+      const fr = String(n.f), nm = info.tones.find(t => t.pc === n.p % 12).name;
+      const col = Math.max(fr.length, nm.length) + 1;
+      order.forEach((s, row) => { lines[row] += s === n.s ? fr + '-'.repeat(col - fr.length) : '-'.repeat(col); });
+      names += nm.padEnd(col, ' ');
+    }
+    return lines.map(l => l + '|').join('\n') + '\n' + names;
+  }
+  function drawScale() {
+    const info = scaleInfo(), seven = info.tones.length === 7;
+    if (!seven && sPattern === '3nps') sPattern = 'box';
+    const pos = positions(info);
+    if (sPos == null || sPos >= pos.length) { const ri = pos.findIndex(p => (LOW[0] + p.f0) % 12 === info.ki); sPos = ri >= 0 ? ri : 0; }
+    const cur = pos[sPos];
+    $('sTitle').innerHTML = esc(pretty(info.root)) + '<small>' + esc(info.title.toLowerCase()) + '</small>';
+    $('sDeg').innerHTML = info.tones.map(t => '<span class="chip ' + (t.deg === 1 && t.iv === 'R' ? 'root' : '') + '"><b>' + esc(pretty(t.name)) + '</b>' + esc(t.iv) + '</span>').join('');
+    seg($('sPattern'), [{ v: 'box', t: 'Box (one area)' }, { v: '3nps', t: '3 notes per string', off: !seven }], sPattern, v => { sPattern = v; sPos = null; drawScale(); });
+    seg($('sPos'), pos.map((p, i) => ({ v: String(i), t: (i + 1) + ': frets ' + p.lo + ' to ' + p.hi + ((LOW[0] + p.f0) % 12 === info.ki ? ' (root on low E)' : '') })), String(sPos), v => { sPos = +v; drawScale(); });
+    seg($('sDir'), [{ v: 'up', t: 'Up' }, { v: 'updown', t: 'Up and back down' }], sDir, v => { sDir = v; drawScale(); });
+    sG.textContent = '';
+    const inPos = new Set(cur.notes.map(n => n.s + ':' + n.f));
+    for (let s = 0; s < 6; s++) for (let f = 0; f <= F15; f++) {
+      const t = info.tones.find(x => x.pc === (OPEN[s] + f) % 12); if (!t) continue;
+      const lowIdx = 5 - s, here = inPos.has(lowIdx + ':' + f), lab = sIv ? t.iv : pretty(t.name);
+      if (here) putDot(sG, s, f, lab, t.iv === 'R' ? '#f2a93b' : '#4fb3a9', '#1a100e');
+      else putDot(sG, s, f, lab, '#2a1915', '#b89f88', { stroke: '#7d6453', r: 8.5 });
+    }
+    let seq = cur.notes.slice();
+    if (sDir === 'updown') seq = seq.concat(cur.notes.slice(0, -1).reverse());
+    $('sTab').textContent = tabText(seq, info);
+    $('sTabTitle').textContent = 'Tab: ' + info.root + ' ' + info.title.toLowerCase() + ', position ' + (sPos + 1);
+    $('sTabNote').textContent = (sPattern === '3nps' ? 'Three notes on every string, starting from the ' : 'Box shape starting from the ') + NAMES[(LOW[0] + cur.f0) % 12] + ' on the low E string at fret ' + cur.f0 + '. Play it slowly, and say the root each time you land on it.';
+  }
+  ['sKey', 'sScale'].forEach(id => $(id).addEventListener('change', () => { sPos = null; drawScale(); }));
+  $('sIv').addEventListener('change', e => { sIv = e.target.checked; drawScale(); });
+  $('sCopy').addEventListener('click', async () => {
+    const t = $('sTabTitle').textContent + '\n' + $('sTab').textContent;
+    try { await navigator.clipboard.writeText(t); $('sCopy').textContent = 'Copied'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents($('sTab')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('sCopy').textContent = 'Selected, press copy'; }
+    setTimeout(() => { $('sCopy').textContent = 'Copy tab'; }, 1800);
+  });
+  drawScale();
+
+  // Jump from a heard chord straight to its chord tones
+  $('big').style.cursor = 'pointer';
+  $('big').title = 'Open this chord in Chord tones';
+  $('big').addEventListener('click', () => {
+    const t = (lastShown && lastShown.type === 'chord') ? lastShown : null; if (!t) return;
+    const map = { '': 'maj', m: 'min', '7': 'dom7', maj7: 'maj7', m7: 'min7', dim: 'dim' };
+    if (!(t.suffix in map)) return;
+    $('cRoot').value = t.root; $('cQual').value = map[t.suffix]; cShape = -1; drawChord(); showTab('chords');
+  });
+
+  { const h = (location.hash || '').slice(1); if (tabs.includes(h)) showTab(h); }
+
+
+  // ---------- Note quiz (fretboard naming, by tap or by playing) ----------
+  const NQ_KEY = 'fretboard-ear-note-stats';
+  let nStats = {}; try { nStats = JSON.parse(localStorage.getItem(NQ_KEY) || '{}') || {}; } catch (e) { nStats = {}; }
+  const saveStats = () => { try { localStorage.setItem(NQ_KEY, JSON.stringify(nStats)); } catch (e) {} };
+  let nMode = 'name', nStr = [0, 1, 2, 3, 4, 5], nFr = '12', nOn = false, nQ = null, nT0 = 0, nRight = 0, nTries = 0, nStreak = 0, nDeadline = 0, nClock = 0, nJudged = '', nNext = 0;
+  const nG = makeNeck($('nNeck'));
+  const NATS = [0, 2, 4, 5, 7, 9, 11];
+  const QNAME = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+  const STRWORD = ['high E', 'B', 'G', 'D', 'A', 'low E'];
+  function nControls() {
+    seg($('nMode'), [{ v: 'name', t: 'Name the note (tap)' }, { v: 'play', t: 'Play the note (mic)' }], nMode, v => { nMode = v; stopNQ(); nControls(); });
+    $('nStrings').innerHTML = [5, 4, 3, 2, 1, 0].map(s => '<button type="button" data-s="' + s + '" aria-pressed="' + nStr.includes(s) + '">' + STRWORD[s] + '</button>').join('');
+    $('nStrings').onclick = e => { const b = e.target.closest('button'); if (!b) return; const s = +b.dataset.s; nStr = nStr.includes(s) ? (nStr.length > 1 ? nStr.filter(x => x !== s) : nStr) : nStr.concat(s); nControls(); };
+    seg($('nFrets'), [{ v: '5', t: 'Open to 5' }, { v: '12', t: 'Open to 12' }, { v: '15', t: 'Open to 15' }], nFr, v => { nFr = v; nControls(); });
+    $('nNeck').setAttribute('viewBox', '0 0 ' + (NUT + (+nFr) * FW + 8) + ' 172');
+    $('nAnsCard').hidden = nMode !== 'name';
+    $('nAns').innerHTML = QNAME.map((n, i) => '<button type="button" data-pc="' + i + '">' + n + '</button>').join('');
+  }
+  function drawStats() {
+    $('nStats').innerHTML = QNAME.map((n, pc) => {
+      const st = nStats[pc] || { r: 0, w: 0, t: 0 };
+      const tot = st.r + st.w, pct = tot ? Math.round(100 * st.r / tot) : null, avg = st.r ? (st.t / st.r / 1000).toFixed(1) + 's' : '';
+      const weak = tot >= 3 && (pct < 75 || st.t / Math.max(1, st.r) > 4000);
+      return '<div class="stat' + (weak ? ' weak' : '') + '"><b>' + n + '</b>' + (pct == null ? 'not yet' : pct + '%' + (avg ? ' · ' + avg : '')) + '</div>';
+    }).join('');
+  }
+  // Pick the next spot, favoring notes with misses or slow answers
+  function pickSpot() {
+    const max = +nFr, cands = [];
+    for (const s of nStr) for (let f = 0; f <= max; f++) {
+      const pc = (OPEN[s] + f) % 12;
+      if ($('nNat').checked && !NATS.includes(pc)) continue;
+      const st = nStats[pc] || { r: 0, w: 0, t: 0 };
+      const slow = st.r ? Math.min(3, st.t / st.r / 2500) : 1;
+      cands.push({ s, f, pc, w: 1 + 2 * st.w / (st.r + st.w + 1) * 3 + slow });
+    }
+    const pool = cands.filter(c => !nQ || c.s !== nQ.s || c.f !== nQ.f);
+    let x = Math.random() * pool.reduce((a, c) => a + c.w, 0);
+    for (const c of pool) { x -= c.w; if (x <= 0) return c; }
+    return pool[pool.length - 1];
+  }
+  function drawNQ(reveal) {
+    nG.textContent = '';
+    if (!nQ) return;
+    if (nMode === 'name') putDot(nG, nQ.s, nQ.f, reveal ? QNAME[nQ.pc] : '?', reveal ? '#4fb3a9' : '#f2a93b', '#1a100e', { r: 11 });
+    else if (reveal) for (let f = 0; f <= 15; f++) if ((OPEN[nQ.s] + f) % 12 === nQ.pc) putDot(nG, nQ.s, f, QNAME[nQ.pc], '#4fb3a9', '#1a100e');
+  }
+  function askNQ() {
+    clearTimeout(nNext);
+    nQ = pickSpot(); nT0 = performance.now(); nJudged = '';
+    document.querySelectorAll('#nAns button').forEach(b => b.className = '');
+    if (nMode === 'name') $('nPrompt').innerHTML = 'What note is this? <em>' + STRWORD[nQ.s] + ' string, ' + (nQ.f ? 'fret ' + nQ.f : 'open') + '</em>';
+    else $('nPrompt').innerHTML = 'Play <em>' + QNAME[nQ.pc] + '</em> on the <em>' + STRWORD[nQ.s] + '</em> string';
+    $('nFeed').textContent = ''; $('nFeed').className = '';
+    drawNQ(false);
+  }
+  function nScore() {
+    $('nTime').textContent = nRight + ' right of ' + nTries + (nStreak > 1 ? ' · streak ' + nStreak : '') + (nDeadline ? ' · ' + Math.max(0, Math.ceil((nDeadline - performance.now()) / 1000)) + 's left' : '');
+  }
+  function judgeNQ(pc, heardName) {
+    if (!nOn || !nQ) return;
+    const st = nStats[nQ.pc] = nStats[nQ.pc] || { r: 0, w: 0, t: 0 };
+    nTries++;
+    if (pc === nQ.pc) {
+      const dt = performance.now() - nT0;
+      st.r++; st.t += Math.min(dt, 15000); nRight++; nStreak++;
+      $('nFeed').textContent = 'Yes, ' + QNAME[nQ.pc] + ' (' + (dt / 1000).toFixed(1) + 's)'; $('nFeed').className = 'ok';
+      drawNQ(true);
+      const btn = document.querySelector('#nAns button[data-pc="' + pc + '"]'); if (btn) btn.className = 'right';
+      saveStats(); drawStats(); nScore();
+      const q = nQ; nQ = null;
+      nNext = setTimeout(() => { if (nOn) askNQ(); }, nMode === 'name' ? 650 : 1100);
+      return q;
+    }
+    st.w++; nStreak = 0; saveStats(); drawStats(); nScore();
+    if (nMode === 'name') {
+      const btn = document.querySelector('#nAns button[data-pc="' + pc + '"]'); if (btn) btn.className = 'wrong';
+      $('nFeed').textContent = 'Not ' + QNAME[pc] + '. Try again.'; $('nFeed').className = 'bad';
+    } else {
+      $('nFeed').textContent = 'That was ' + heardName + '. Look for ' + QNAME[nQ.pc] + ' on the ' + STRWORD[nQ.s] + ' string.'; $('nFeed').className = 'bad';
+    }
+  }
+  $('nAns').addEventListener('click', e => { const b = e.target.closest('button'); if (b && nMode === 'name') judgeNQ(+b.dataset.pc); });
+  document.addEventListener('keydown', e => {
+    if ($('view-quiz').hidden || nMode !== 'name' || !nOn || e.target.tagName === 'SELECT') return;
+    const k = e.key.toUpperCase();
+    if (!'ABCDEFG'.includes(k) || k.length !== 1) return;
+    let pc = NATPC[k]; if (e.shiftKey) pc = (pc + 1) % 12; if (e.altKey) pc = (pc + 11) % 12;
+    judgeNQ(pc);
+  });
+  function stopNQ(msg) {
+    nOn = false; nQ = null; clearTimeout(nNext); clearInterval(nClock); nDeadline = 0;
+    $('nStart').textContent = 'Start'; $('nPrompt').textContent = msg || 'Press Start.'; drawNQ(false);
+  }
+  $('nStart').addEventListener('click', async () => {
+    if (nOn) return stopNQ('Stopped. ' + nRight + ' right of ' + nTries + '.');
+    if (nMode === 'play' && !ctx) { await startLive(); if (!ctx) { $('nFeed').textContent = $('msg').textContent; return; } }
+    nOn = true; nRight = nTries = nStreak = 0;
+    $('nStart').textContent = 'Stop';
+    if ($('nTimed').checked) {
+      nDeadline = performance.now() + 60000;
+      nClock = setInterval(() => { nScore(); if (performance.now() >= nDeadline) stopNQ('Time! ' + nRight + ' right of ' + nTries + '.'); }, 250);
+    }
+    nScore(); askNQ();
+  });
+  $('nSkip').addEventListener('click', () => { if (nOn) { nStreak = 0; askNQ(); } });
+  $('nReset').addEventListener('click', () => { nStats = {}; saveStats(); drawStats(); });
+  // Mic answers for "Play the note": the exact pitch on that string, any fret from 0 to 15
+  const prevReading = onReading;
+  onReading = r => {
+    if (prevReading) prevReading(r);
+    if (!nOn || nMode !== 'play' || !nQ || $('view-quiz').hidden) return;
+    if (r.type === 'silent') { nJudged = ''; return; }
+    if (r.type !== 'note' || r.key === nJudged) return;
+    nJudged = r.key;
+    const okMidi = r.midi >= OPEN[nQ.s] && r.midi <= OPEN[nQ.s] + 15 && r.midi % 12 === nQ.pc;
+    if (r.midi % 12 === nQ.pc && !okMidi) { $('nFeed').textContent = 'Right note, but that octave is not on the ' + STRWORD[nQ.s] + ' string.'; $('nFeed').className = 'bad'; return; }
+    judgeNQ(r.midi % 12, NAMES[r.midi % 12]);
+  };
+  nControls(); drawStats();
 
   // Example state shown before the first real reading
   const note = (midi, t) => ({ t, res: { type: 'note', key: 'n' + midi, midi, pcs: [midi % 12], root: midi % 12, cents: null, f: 440 * Math.pow(2, (midi - 69) / 12) } });
