@@ -82,7 +82,7 @@ audio { width: 100%; margin-bottom: 10px; }
 footer { font-size: .85rem; color: var(--muted); }
 footer p { margin: 0 0 6px; max-width: 65ch; }
 .tabs { display: flex; gap: 6px; background: var(--rosewood); border: 1px solid var(--grain); border-radius: 12px; padding: 4px; }
-.tab { flex: 1; font: 500 .95rem var(--body); color: var(--muted); background: transparent; border: 0; border-radius: 9px; padding: 10px 6px; cursor: pointer; min-height: 44px; }
+.tab { flex: 1 1 0; min-width: 0; font: 500 .9rem var(--body); color: var(--muted); background: transparent; border: 0; border-radius: 9px; padding: 10px 6px; cursor: pointer; min-height: 44px; }
 .tab[aria-selected="true"] { background: var(--amber); color: #2a1407; font-weight: 700; }
 .tab:focus-visible, .seg button:focus-visible, select:focus-visible, .shape:focus-visible, .tog:focus-within { outline: 3px solid var(--bone); outline-offset: 2px; }
 .view { display: flex; flex-direction: column; gap: 14px; }
@@ -136,6 +136,35 @@ pre.tab-out { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consola
 .stat b { display: block; font-family: var(--display); font-weight: 500; font-size: 1.05rem; color: var(--bone); }
 .stat.weak { border-color: var(--amber); }
 @media (max-width: 420px) { .answers { grid-template-columns: repeat(4, minmax(0, 1fr)); } .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.path { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.lesson { width: 100%; display: grid; grid-template-columns: 2em 1fr auto; gap: 10px; align-items: center; text-align: left; font: inherit; color: var(--bone); background: transparent; border: 1px solid var(--grain); border-radius: 10px; padding: 9px 10px; cursor: pointer; min-height: 48px; }
+.lesson:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+.lesson .num { font-family: var(--display); font-weight: 600; color: var(--muted); font-size: 1.1rem; text-align: center; }
+.lesson .nm { font-size: .95rem; line-height: 1.25; }
+.lesson .nm small { display: block; color: var(--muted); font-size: .78rem; }
+.lesson[aria-current="true"] { border-color: var(--amber); background: rgba(242,169,59,.1); }
+.lesson.next .num { color: var(--amber); }
+.pips { display: flex; gap: 4px; }
+.pips i { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); }
+.pips i.on { background: var(--teal); border-color: var(--teal); }
+#pTitle { font-family: var(--display); font-weight: 500; font-size: 1.35rem; line-height: 1.2; margin: 0 0 4px; }
+#pTip { margin: 0 0 10px; max-width: 62ch; }
+#pStatus { font-family: var(--display); font-weight: 500; font-size: 1.4rem; line-height: 1.2; min-height: 1.2em; }
+#pStatus em { font-style: normal; color: var(--amber); }
+#pFeed { min-height: 1.45em; }
+#pFeed.ok { color: var(--teal); font-weight: 700; }
+#pFeed.bad { color: var(--amber); }
+.meter { display: flex; gap: 16px; flex-wrap: wrap; font-size: .88rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter b { color: var(--bone); }
+.ptab { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consolas, monospace; white-space: pre; color: var(--muted); }
+.ptab .c.done { color: var(--teal); }
+.ptab .c.cur { color: #1a100e; background: var(--amber); border-radius: 3px; }
+.ptab.hide .c:not(.done):not(.cur) { color: transparent; }
+.ptab.hide .c.cur { color: var(--amber); background: rgba(242,169,59,.25); }
+#pResult { border: 1px solid var(--teal); border-radius: 12px; padding: 12px 14px; }
+#pResult[hidden] { display: none; }
+#pResult.miss { border-color: var(--amber); }
+#pResult b { font-family: var(--display); font-weight: 500; font-size: 1.15rem; }
 </style>
 </head>
 <body>
@@ -146,9 +175,10 @@ pre.tab-out { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consola
   </header>
   <nav class="tabs" role="tablist" aria-label="Tools">
     <button class="tab" role="tab" id="tab-listen" aria-controls="view-listen" aria-selected="true" type="button">Listen</button>
-    <button class="tab" role="tab" id="tab-chords" aria-controls="view-chords" aria-selected="false" type="button">Chord tones</button>
-    <button class="tab" role="tab" id="tab-scales" aria-controls="view-scales" aria-selected="false" type="button">Scales &amp; tabs</button>
-    <button class="tab" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" type="button">Note quiz</button>
+    <button class="tab" role="tab" id="tab-chords" aria-controls="view-chords" aria-selected="false" type="button">Chords</button>
+    <button class="tab" role="tab" id="tab-scales" aria-controls="view-scales" aria-selected="false" type="button">Scales</button>
+    <button class="tab" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" type="button">Quiz</button>
+    <button class="tab" role="tab" id="tab-practice" aria-controls="view-practice" aria-selected="false" type="button">Practice</button>
   </nav>
   <div class="view" id="view-listen" role="tabpanel" aria-labelledby="tab-listen">
 
@@ -261,7 +291,7 @@ pre.tab-out { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consola
       </div>
     </section>
     <section class="card">
-      <div class="tabhead"><h2 id="sTabTitle">Tab</h2><button class="small-btn" id="sCopy" type="button">Copy tab</button></div>
+      <div class="tabhead"><h2 id="sTabTitle">Tab</h2><span style="display:flex;gap:8px"><button class="small-btn" id="sCopy" type="button">Copy tab</button><button class="small-btn" id="sPractice" type="button">Practice this</button></span></div>
       <div class="scroll"><pre class="tab-out" id="sTab"></pre></div>
       <p class="why" id="sTabNote" style="color:var(--muted);font-size:.88rem"></p>
     </section>
@@ -298,6 +328,35 @@ pre.tab-out { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consola
       <div class="tabhead"><h2>Your notes</h2><button class="small-btn" id="nReset" type="button">Reset stats</button></div>
       <div id="nStats" class="stats"></div>
       <p class="why" style="color:var(--muted);font-size:.88rem">Notes you miss or answer slowly come up more often. Stats stay on this device.</p>
+    </section>
+  </div>
+
+  <div class="view" id="view-practice" role="tabpanel" aria-labelledby="tab-practice" hidden>
+    <section class="card">
+      <h3 id="pTitle">Lesson 1</h3>
+      <p id="pTip"></p>
+      <div class="seg" id="pStage"></div>
+    </section>
+    <section class="card quiz">
+      <div id="pStatus">Press Start and play the glowing note.</div>
+      <div id="pFeed"></div>
+      <div class="meter" id="pMeter"></div>
+      <div id="pResult" hidden></div>
+    </section>
+    <section class="neck">
+      <div class="scroll"><svg class="neck2" id="pNeck" viewBox="0 0 458 172" role="img" aria-label="Neck showing the scale position you are practicing"></svg></div>
+    </section>
+    <section class="card">
+      <div class="scroll"><pre class="ptab" id="pTab"></pre></div>
+    </section>
+    <section class="controls">
+      <button class="btn primary" id="pStart" type="button">Start</button>
+      <button class="btn" id="pSkip" type="button">I played it, next note</button>
+      <button class="btn" id="pRestart" type="button">Start over</button>
+    </section>
+    <section class="card">
+      <details id="pDetails"><summary class="tabhead" style="cursor:pointer"><h2 style="display:inline">Your scale path: all 14 lessons ▾</h2><span class="meter" id="pDays"></span></summary>
+      <ol class="path" id="pPath" style="margin-top:10px"></ol></details>
     </section>
   </div>
 
@@ -726,7 +785,7 @@ const DSP = (() => {
   };
 
   // ---------- Tabs ----------
-  const tabs = ['listen', 'chords', 'scales', 'quiz'];
+  const tabs = ['listen', 'chords', 'scales', 'quiz', 'practice'];
   function showTab(name) {
     tabs.forEach(t => { $('tab-' + t).setAttribute('aria-selected', t === name); $('view-' + t).hidden = t !== name; });
     try { location.hash = name === 'listen' ? '' : name; } catch (e) {}
@@ -882,23 +941,24 @@ const DSP = (() => {
   let sPattern = 'box', sPos = null, sDir = 'up', sIv = false;
   const sG = makeNeck($('sNeck'));
 
-  function scaleInfo() {
-    const ki = +$('sKey').value, [title, set] = SCALES[$('sScale').value];
+  function scaleInfo(kIn, skIn) {
+    const ki = kIn == null ? +$('sKey').value : kIn, sk = skIn || $('sScale').value, [title, set] = SCALES[sk];
     const sp = spellSet(ROOTS[ki], set);
     const tones = set.map(([s, d], i) => ({ pc: (ki + s) % 12, name: sp.names[i], iv: ivLabel(s, d), deg: d }));
-    return { ki, title, set, root: sp.root, tones };
+    return { ki, sk, title, set, root: sp.root, tones };
   }
   // Ascending pitches of the scale from a start pitch
   function pitchesFrom(info, start, count) {
     const out = []; for (let p = start; out.length < count && p < 100; p++) if (info.tones.some(t => t.pc === p % 12)) out.push(p);
     return out;
   }
-  function positions(info) {
+  function positions(info, pat) {
+    pat = pat || sPattern;
     const starts = [];
     for (let f = 0; f <= 11; f++) if (info.tones.some(t => t.pc === (LOW[0] + f) % 12)) starts.push(f);
     return starts.map(f0 => {
       const notes = [];
-      if (sPattern === '3nps') {
+      if (pat === '3nps') {
         const ps = pitchesFrom(info, LOW[0] + f0, 18);
         ps.forEach((p, i) => { const s = Math.floor(i / 3); notes.push({ s, f: p - LOW[s], p }); });
       } else {
@@ -1095,6 +1155,186 @@ const DSP = (() => {
   };
   nControls(); drawStats();
 
+  // ---------- Practice: a guided path through the scales, checked by the mic ----------
+  const LESSONS = [
+    { k: 9, sc: 'minpent', pat: 'box', off: 0, tip: 'The most used box in rock and blues. One finger per fret: index on 5, middle 6, ring 7, pinky 8. Say "A" every time you land on an amber root.' },
+    { k: 9, sc: 'minpent', pat: 'box', off: 1, tip: 'This box starts where box 1 ends. Its lowest notes are the top notes of the first box, so you can slide between them.' },
+    { k: 9, sc: 'minpent', pat: 'box', off: 2, tip: 'Third box up the neck. Notice the roots: they always sit in the same spots inside each box.' },
+    { k: 9, sc: 'minpent', pat: 'box', off: 3, tip: 'Fourth box, up at frets 12 to 15. It is the open-string shape from box 5, moved up an octave.' },
+    { k: 9, sc: 'minpent', pat: 'box', off: 4, tip: 'The last box sits just below box 1. With all five, you can play A minor pentatonic anywhere on the neck.' },
+    { k: 9, sc: 'blues', pat: 'box', off: 0, tip: 'Box 1 plus one note, the flat 5th (Eb). Use it to pass through, not to rest on. That is the blues sound.' },
+    { k: 0, sc: 'majpent', pat: 'box', off: 0, tip: 'Same notes as A minor pentatonic, but centered on C. Land on C and the same notes sound happy instead of bluesy.' },
+    { k: 4, sc: 'minpent', pat: 'box', off: 0, tip: 'Your box 1 shape again, moved down to the open strings in E. Scale shapes move just like chord shapes.' },
+    { k: 7, sc: 'major', pat: 'box', off: 0, tip: 'Seven notes now. The major scale from the root on fret 3. Go slow and stretch where you need to.' },
+    { k: 7, sc: 'major', pat: 'box', off: 1, tip: 'The next G major position up the neck. Find where it overlaps the first one.' },
+    { k: 0, sc: 'major', pat: 'box', off: 0, tip: 'Lesson 9 slid up five frets to C. Same fingers, new key.' },
+    { k: 9, sc: 'minor', pat: 'box', off: 0, tip: 'A minor pentatonic plus two notes, B and F. Look for your box 1 shape hiding inside it.' },
+    { k: 7, sc: 'major', pat: '3nps', off: 0, tip: 'Three notes on every string. It covers more of the neck and is great for building speed.' },
+    { k: 9, sc: 'dorian', pat: 'box', off: 0, tip: 'Natural minor with a raised 6th (F# instead of F). A brighter minor, heard all over funk and Latin rock.' }
+  ];
+  const STAGES = [
+    { name: 'Learn it', dir: 'up', show: 'all', how: 'Every note is shown. Play the glowing one; the next lights up when you get it.' },
+    { name: 'Up and down', dir: 'updown', show: 'all', how: 'All the way up and back down, with the notes shown.' },
+    { name: 'From memory', dir: 'updown', show: 'roots', how: 'Only the roots are shown. Play up and back down from memory.' },
+    { name: 'Speed run', dir: 'updown', show: 'roots', speed: 1.0, how: 'From memory, averaging 1 second per note or faster. The clock starts on your first note.' }
+  ];
+  const PKEY = 'fretboard-ear-practice';
+  let prog = { done: {}, days: [] };
+  try { const v = JSON.parse(localStorage.getItem(PKEY) || 'null'); if (v && v.done) prog = v; } catch (e) {}
+  const saveProg = () => { try { localStorage.setItem(PKEY, JSON.stringify(prog)); } catch (e) {} };
+  const pG = makeNeck($('pNeck'));
+  let pLesson = null, pStage = 0, pOn = false, pSeq = [], pIdx = 0, pMiss = 0, pT0 = 0, pJudged = '', pClock = 0, pInfo = null, pPos = null, pCols = [];
+
+  function lessonData(L) {
+    const info = scaleInfo(L.k, L.sc), pos = positions(info, L.pat);
+    let idx = L.posIdx;
+    if (idx == null) { const ri = Math.max(0, pos.findIndex(p => (LOW[0] + p.f0) % 12 === info.ki)); idx = (ri + L.off) % pos.length; }
+    let P = pos[idx];
+    const ri0 = Math.max(0, pos.findIndex(p => (LOW[0] + p.f0) % 12 === info.ki));
+    // keep the path climbing: a box that wraps below the root box moves up an octave if it fits on the neck
+    if (L.posIdx == null && L.off > 0 && idx < ri0 && P.hi + 12 <= 15) P = { f0: P.f0 + 12, lo: P.lo + 12, hi: P.hi + 12, notes: P.notes.map(n => ({ s: n.s, f: n.f + 12, p: n.p + 12 })) };
+    const name = pretty(info.root) + ' ' + info.title.toLowerCase() + (L.pat === '3nps' ? ', 3 notes per string' : ', box ' + ((idx - Math.max(0, pos.findIndex(p => (LOW[0] + p.f0) % 12 === info.ki)) + pos.length) % pos.length + 1));
+    return { info, P, name, frets: 'frets ' + P.lo + ' to ' + P.hi };
+  }
+  const lessonId = i => i === 'free' ? 'free' : 'L' + i;
+  const doneOf = i => prog.done[lessonId(i)] || [];
+  function nextUp() { for (let i = 0; i < LESSONS.length; i++) if (doneOf(i).length < 4) return i; return LESSONS.length - 1; }
+  function streak() {
+    const set = new Set(prog.days), d = new Date(); let n = 0;
+    const key = x => x.getFullYear() + '-' + (x.getMonth() + 1) + '-' + x.getDate();
+    if (!set.has(key(d))) d.setDate(d.getDate() - 1);
+    while (set.has(key(d))) { n++; d.setDate(d.getDate() - 1); }
+    return n;
+  }
+  function markDay() {
+    const d = new Date(), k = d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate();
+    if (!prog.days.includes(k)) { prog.days.push(k); prog.days = prog.days.slice(-120); saveProg(); }
+  }
+  function drawPath() {
+    const nx = nextUp(), s = streak();
+    $('pDays').innerHTML = s ? '<span><b>' + s + '</b> day' + (s > 1 ? 's' : '') + ' in a row</span>' : '';
+    $('pPath').innerHTML = LESSONS.map((L, i) => {
+      const d = lessonData(L), done = doneOf(i);
+      return '<li><button type="button" class="lesson' + (i === nx ? ' next' : '') + '" data-i="' + i + '" aria-current="' + (pLesson === i) + '"><span class="num">' + (done.length === 4 ? '✓' : i + 1) + '</span><span class="nm">' + esc(d.name) + '<small>' + d.frets + (i === nx ? ' · next up' : '') + '</small></span><span class="pips" aria-label="' + done.length + ' of 4 stages done">' + [0, 1, 2, 3].map(k => '<i class="' + (done.includes(k) ? 'on' : '') + '"></i>').join('') + '</span></button></li>';
+    }).join('');
+  }
+  $('pPath').addEventListener('click', e => { const b = e.target.closest('.lesson'); if (!b) return; const i = +b.dataset.i; $('view-practice').scrollIntoView({ behavior: 'smooth' }); const done = doneOf(i); openLesson(i, [0, 1, 2, 3].find(k => !done.includes(k)) ?? 3); });
+  let freeL = null;
+  function curL() { return pLesson === 'free' ? freeL : LESSONS[pLesson]; }
+  function openLesson(i, stage) {
+    stopP(); pLesson = i; pStage = stage;
+    const L = curL(), d = lessonData(L);
+    pInfo = d.info; pPos = d.P;
+    $('pTitle').textContent = (i === 'free' ? 'Free practice: ' : 'Lesson ' + (i + 1) + ': ') + d.name + ' (' + d.frets + ')';
+    $('pTip').textContent = (L.tip ? L.tip + ' ' : '') + STAGES[pStage].how;
+    const done = doneOf(i);
+    seg($('pStage'), STAGES.map((st, k) => ({ v: String(k), t: (done.includes(k) ? '✓ ' : (k + 1) + '. ') + st.name })), String(pStage), v => openLesson(i, +v));
+    buildSeq(); drawP(); drawPath();
+    $('pResult').hidden = true; $('pFeed').textContent = '';
+    $('pStatus').innerHTML = 'Press Start, then play the ' + (STAGES[pStage].show === 'all' ? 'glowing note' : 'scale from the lowest root');
+  }
+  function buildSeq() {
+    const up = pPos.notes.slice();
+    pSeq = STAGES[pStage].dir === 'updown' ? up.concat(up.slice(0, -1).reverse()) : up;
+    pIdx = 0; pMiss = 0; pT0 = 0;
+    // tab with one span per note column, so the current note can be highlighted
+    const order = [5, 4, 3, 2, 1, 0];
+    const rows = order.map(s => [TABNAME[s] + '|-']), names = ['   '];
+    pSeq.forEach((n, i) => {
+      const fr = String(n.f), nm = pInfo.tones.find(t => t.pc === n.p % 12).name, w = Math.max(fr.length, nm.length) + 1;
+      order.forEach((s, r) => rows[r].push('<span class="c" data-c="' + i + '">' + (s === n.s ? fr + '-'.repeat(w - fr.length) : '-'.repeat(w)) + '</span>'));
+      names.push('<span class="c" data-c="' + i + '">' + esc(nm.padEnd(w, ' ')) + '</span>');
+    });
+    $('pTab').innerHTML = rows.map(r => r.join('') + '|').join('\n') + '\n' + names.join('');
+    pCols = [...$('pTab').querySelectorAll('.c')];
+  }
+  function drawP() {
+    const st = STAGES[pStage], hide = st.show !== 'all';
+    { const lo = Math.max(0, pPos.lo - 1), hi = Math.min(15, pPos.hi + 1), x0 = lo <= 1 ? 0 : NUT + (lo - 1) * FW - 4, x1 = NUT + hi * FW + 8; $('pNeck').setAttribute('viewBox', x0 + ' 0 ' + (x1 - x0) + ' 172'); }
+    $('pTab').classList.toggle('hide', hide);
+    pCols.forEach(c => { const i = +c.dataset.c; c.classList.toggle('done', i < pIdx); c.classList.toggle('cur', i === pIdx && (pOn || !hide)); });
+    pG.textContent = '';
+    const seen = new Set(), cur = pSeq[pIdx];
+    pPos.notes.forEach(n => {
+      const s = 5 - n.s, t = pInfo.tones.find(x => x.pc === n.p % 12), key = s + ':' + n.f;
+      const playedIdx = pSeq.findIndex((m, i) => i < pIdx && m.s === n.s && m.f === n.f);
+      const isCur = cur && cur.s === n.s && cur.f === n.f;
+      if (seen.has(key)) return; seen.add(key);
+      const isRoot = t.iv === 'R';
+      if (isCur && (!hide || !pOn)) putDot(pG, s, n.f, pretty(t.name), '#f2a93b', '#1a100e', { r: 12, stroke: '#f1e6d3' });
+      else if (playedIdx >= 0 && pOn) putDot(pG, s, n.f, pretty(t.name), '#4fb3a9', '#1a100e');
+      else if (isRoot) putDot(pG, s, n.f, pretty(t.name), hide ? '#2a1915' : '#f2a93b', hide ? '#f2a93b' : '#1a100e', { stroke: '#f2a93b', op: hide ? 1 : 0.55 });
+      else if (!hide) putDot(pG, s, n.f, pretty(t.name), '#2a1915', '#b89f88', { stroke: '#7d6453', r: 9 });
+    });
+    const el2 = pT0 ? (performance.now() - pT0) / 1000 : 0;
+    $('pMeter').innerHTML = '<span>Note <b>' + Math.min(pIdx + 1, pSeq.length) + '</b> of ' + pSeq.length + '</span><span>Misses <b>' + pMiss + '</b></span>' + (pT0 ? '<span>Time <b>' + el2.toFixed(1) + 's</b>' + (st.speed ? ' (goal ' + (st.speed * pSeq.length).toFixed(0) + 's)' : '') + '</span>' : '');
+  }
+  function promptP() {
+    const st = STAGES[pStage], n = pSeq[pIdx];
+    if (!n) return;
+    const nm = pretty(pInfo.tones.find(t => t.pc === n.p % 12).name);
+    $('pStatus').innerHTML = st.show === 'all' ? 'Play <em>' + esc(nm) + '</em> on the ' + STRING[5 - n.s] + ' string, fret ' + n.f : (pIdx === 0 ? 'Start on the lowest root, <em>' + esc(nm) + '</em>' : 'Keep going' + (pIdx === pPos.notes.length - 1 ? ': top note' : pIdx >= pPos.notes.length ? ', on the way down' : ''));
+  }
+  function advanceP() {
+    if (!pT0) { pT0 = performance.now(); clearInterval(pClock); pClock = setInterval(() => { if (pOn) drawP(); }, 200); }
+    pIdx++;
+    if (pIdx >= pSeq.length) return finishP();
+    promptP(); drawP();
+  }
+  function finishP() {
+    const st = STAGES[pStage], secs = (performance.now() - pT0) / 1000, per = secs / pSeq.length;
+    const passed = pMiss <= 2 && (!st.speed || per <= st.speed);
+    pOn = false; clearInterval(pClock); $('pStart').textContent = 'Start';
+    markDay();
+    if (passed && pLesson !== 'free') { const id = lessonId(pLesson); prog.done[id] = [...new Set([...(prog.done[id] || []), pStage])]; saveProg(); }
+    const r = $('pResult'); r.hidden = false; r.classList.toggle('miss', !passed);
+    const nextStage = pStage < 3 ? pStage + 1 : null, nextLesson = pLesson !== 'free' && pStage === 3 && pLesson < LESSONS.length - 1 ? pLesson + 1 : null;
+    r.innerHTML = '<b>' + (passed ? 'Stage passed!' : 'Finished. One more go?') + '</b><div>' + pSeq.length + ' notes, ' + pMiss + ' miss' + (pMiss === 1 ? '' : 'es') + ', ' + secs.toFixed(1) + 's (' + per.toFixed(2) + 's per note)</div><div style="color:var(--muted);font-size:.88rem;margin:4px 0 10px">' +
+      (passed ? (nextStage != null ? 'Next up: ' + STAGES[nextStage].name + '.' : nextLesson != null ? 'Lesson done. On to the next one.' : 'You finished this lesson.') : 'To pass: 2 misses or fewer' + (st.speed ? ' and ' + st.speed.toFixed(1) + 's per note or faster' : '') + '.') + '</div>' +
+      '<div class="qrow"><button class="btn" type="button" id="pAgain">Again</button>' + (passed && (nextStage != null || nextLesson != null) ? '<button class="btn primary" type="button" id="pNext">' + (nextStage != null ? STAGES[nextStage].name : 'Next lesson') + '</button>' : '') + '</div>';
+    $('pAgain').onclick = () => { openLesson(pLesson, pStage); startP(); };
+    if ($('pNext')) $('pNext').onclick = () => { nextStage != null ? openLesson(pLesson, nextStage) : openLesson(nextLesson, 0); startP(); };
+    $('pStatus').textContent = passed ? 'Nice work.' : 'Good run.';
+    drawP(); drawPath();
+    seg($('pStage'), STAGES.map((s2, k) => ({ v: String(k), t: (doneOf(pLesson).includes(k) ? '✓ ' : (k + 1) + '. ') + s2.name })), String(pStage), v => openLesson(pLesson, +v));
+  }
+  function stopP() { pOn = false; clearInterval(pClock); $('pStart').textContent = 'Start'; }
+  async function startP() {
+    if (!ctx) { await startLive(); if (!ctx) { $('pFeed').textContent = $('msg').textContent; $('pFeed').className = 'bad'; return; } }
+    buildSeq(); pOn = true; pJudged = '';
+    $('pStart').textContent = 'Stop'; $('pResult').hidden = true; $('pFeed').textContent = ''; $('pFeed').className = '';
+    promptP(); drawP();
+  }
+  $('pStart').addEventListener('click', () => { if (pOn) { stopP(); $('pStatus').textContent = 'Stopped.'; drawP(); } else startP(); });
+  $('pRestart').addEventListener('click', () => { const was = pOn; stopP(); buildSeq(); drawP(); if (was) startP(); else promptP(); });
+  $('pSkip').addEventListener('click', () => { if (pOn) { pMiss++; $('pFeed').textContent = 'Skipped (counts as a miss).'; $('pFeed').className = 'bad'; advanceP(); } });
+  const prevR2 = onReading;
+  onReading = r => {
+    if (prevR2) prevR2(r);
+    if (!pOn || $('view-practice').hidden) return;
+    if (r.type === 'silent') { pJudged = ''; return; }
+    if (r.type !== 'note' || r.key === pJudged) return;
+    pJudged = r.key;
+    const want = pSeq[pIdx];
+    // accept the right note in its octave, or an octave off (pitch detection can jump an octave on guitar)
+    if (r.midi % 12 === want.p % 12 && Math.abs(r.midi - want.p) <= 12) { $('pFeed').textContent = ''; $('pFeed').className = ''; return advanceP(); }
+    const prev = pSeq[pIdx - 1];
+    if (prev && r.midi === prev.p) return;   // the last note still ringing
+    pMiss++;
+    const inScale = pInfo.tones.some(t => t.pc === r.midi % 12);
+    $('pFeed').textContent = 'Heard ' + NAMES[r.midi % 12] + (inScale ? ', which is in the scale but not next.' : ', which is not in this scale.') + (STAGES[pStage].show === 'all' ? '' : ' Keep going.');
+    $('pFeed').className = 'bad';
+    drawP();
+  };
+  $('sPractice').addEventListener('click', () => {
+    const info = scaleInfo();
+    freeL = { k: info.ki, sc: info.sk, pat: sPattern, posIdx: sPos, tip: '' };
+    openLesson('free', 0); showTab('practice');
+  });
+  openLesson(nextUp(), [0, 1, 2, 3].find(k => !doneOf(nextUp()).includes(k)) ?? 0);
+
+  // Test hook: lets a page script feed readings as if they came from the mic
+  window.__fretboardEarFeed = r => { if (onReading) onReading(r); };
   // Example state shown before the first real reading
   const note = (midi, t) => ({ t, res: { type: 'note', key: 'n' + midi, midi, pcs: [midi % 12], root: midi % 12, cents: null, f: 440 * Math.pow(2, (midi - 69) / 12) } });
   const chord = (root, suffix, iv, t) => ({ t, res: { type: 'chord', key: 'c' + root + suffix, root, suffix, pcs: iv.map(v => (root + v) % 12) } });
