@@ -192,6 +192,10 @@ button.gc:focus-visible, .gchip:focus-visible { outline: 3px solid var(--bone); 
 .gw { color: var(--bone); }
 .glabel { font-family: var(--hand); font-weight: 700; font-size: 1.25rem; color: var(--kicker); margin: 6px 0 4px; }
 .gblank { height: 10px; }
+.gonly { gap: 6px; margin-bottom: 10px; }
+.gonly .gc { font-size: 1.15rem; padding: 6px 12px; border: 1.5px solid #E2E5E9 !important; border-radius: 8px; background: #FFFFFF; min-height: 40px; }
+.gonly .gc.on { border-color: var(--amber) !important; }
+.gc.rep { color: var(--muted); font-family: var(--display); font-weight: 600; text-decoration: none; border-color: transparent !important; background: transparent; }
 .ginst { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; align-items: flex-start; }
 .ginst > div { flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
 .gcap { font-size: .82rem; color: var(--muted); }
@@ -364,7 +368,7 @@ header { background: #FFFFFF; border-radius: 12px; padding: 10px 14px; align-ite
     <section class="card" id="gEdit" hidden>
       <div class="pickers" style="flex-direction:column">
         <label for="gTitleIn">Title<input id="gTitleIn" type="text" autocomplete="off"></label>
-        <label for="gTextIn">Lyrics and chords<textarea id="gTextIn" rows="12" spellcheck="false" placeholder="[C]Paste your working lyrics from Notion, with [G]chords in brackets"></textarea></label>
+        <label for="gTextIn">Lyrics and chords<textarea id="gTextIn" rows="12" spellcheck="false" placeholder="[C]Paste your working lyrics from Notion, with [G]chords in brackets. Or paste a song link from Claude."></textarea></label>
       </div>
       <p class="why" style="color:var(--muted);font-size:.88rem">Copy the Working lyrics section from a song page in your <a href="https://app.notion.com/p/447d2f3f8b358166bd80fd1b035609dd" style="color:var(--amber)">Songwriting HQ</a>. Put each chord in square brackets right before the word it lands on, like [Am]. A line of chords above the words also works. Lines like [Verse] or Chorus: become section labels.</p>
       <div class="qrow"><button class="btn primary" id="gSave" type="button">Save</button><button class="btn" id="gCancel" type="button">Cancel</button><button class="btn" id="gDel" type="button">Delete song</button></div>
@@ -1502,7 +1506,7 @@ const DSP = (() => {
     const on = new Set(midis);
     whites.forEach((m, i) => {
       const hit = on.has(m), isR = hit && (m - root) % 12 === 0;
-      o += '<rect x="' + (i * ww) + '" y="0" width="' + (ww - 1) + '" height="' + H + '" rx="3" fill="' + (hit ? (isR ? '#2E8540' : '#BFE0F5') : '#FFFFFF') + '"/>';
+      o += '<rect x="' + (i * ww) + '" y="0" width="' + (ww - 1) + '" height="' + H + '" rx="3" fill="' + (hit ? (isR ? '#2E8540' : '#BFE0F5') : '#FFFFFF') + '" stroke="' + (hit ? (isR ? '#2E8540' : '#2F7FB8') : '#C9CDD3') + '" stroke-width="1"/>';
       if (hit) o += '<text x="' + (i * ww + ww / 2 - .5) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="9" font-weight="700" fill="' + (isR ? '#FFFFFF' : '#16202B') + '" font-family="Nunito Sans, sans-serif">' + nameOf(m) + '</text>';
       if (m % 12 === 0) o += '<text x="' + (i * ww + ww / 2) + '" y="' + (H + 13) + '" text-anchor="middle" font-size="8.5" fill="#5F5F68" font-family="Nunito Sans, sans-serif">C' + (Math.floor(m / 12) - 1) + '</text>';
     });
@@ -1549,7 +1553,7 @@ const DSP = (() => {
           i++;
           if (positions[0][0] > 0) segs.push({ c: null, t: words.slice(0, positions[0][0]) });
           positions.forEach(([p, tok], k) => { const end = k + 1 < positions.length ? positions[k + 1][0] : Math.max(words.length, p + 1); segs.push({ c: parseChord(tok), raw: tok, t: words.slice(p, end) || ' ' }); });
-        } else positions.forEach(([p, tok]) => segs.push({ c: parseChord(tok), raw: tok, t: '  ' }));
+        } else positions.forEach(([p, tok]) => segs.push({ c: parseChord(tok), raw: tok, t: '', only: true }));
         out.push({ segs }); continue;
       }
       const segs = [], re = /\[([^\]]+)\]/g; let last = 0, m, cur = null, rawCur = null;
@@ -1564,7 +1568,7 @@ const DSP = (() => {
   let songs = []; try { songs = JSON.parse(localStorage.getItem(SKEY) || 'null') || []; } catch (e) { songs = []; }
   if (!songs.length) songs = [SAMPLE];
   const saveSongs = () => { try { localStorage.setItem(SKEY, JSON.stringify(songs)); } catch (e) {} };
-  let curSong = songs[0].id, tr = 0, pickC = null, editing = false;
+  let curSong = songs[0].id, tr = 0, pickC = null, editing = false, songAdded = '';
   function song() { return songs.find(s => s.id === curSong) || songs[0]; }
   function drawSongList() {
     fillOpts($('gList'), songs.map(s => [s.id, s.title || 'Untitled']));
@@ -1580,7 +1584,8 @@ const DSP = (() => {
     parsed.forEach(l => {
       if (l.blank) { html += '<div class="gblank"></div>'; return; }
       if (l.label) { html += '<div class="glabel">' + esc(l.label) + '</div>'; return; }
-      html += '<div class="gline">' + l.segs.map(g => '<span class="gseg">' + (g.c ? '<button type="button" class="gc" data-ch="' + esc(chordName(g.c, 0)) + '">' + esc(pretty(chordName(g.c, tr))) + '</button>' : g.raw ? '<span class="gc bad">' + esc(g.raw) + '</span>' : '<span class="gc"></span>') + '<span class="gw">' + (esc(g.t).replace(/ /g, '&nbsp;') || '&nbsp;') + '</span></span>').join('') + '</div>';
+      const only = l.segs.every(g => g.only);
+      html += '<div class="gline' + (only ? ' gonly' : '') + '">' + l.segs.map(g => '<span class="gseg">' + (g.c ? '<button type="button" class="gc" data-ch="' + esc(chordName(g.c, 0)) + '">' + esc(pretty(chordName(g.c, tr))) + '</button>' : g.raw && /^(x\d+|\(x\d+\)|[|%-]+)$/i.test(g.raw) ? '<span class="gc rep">' + esc(g.raw.replace(/[()]/g, '')) + '</span>' : g.raw ? '<span class="gc bad">' + esc(g.raw) + '</span>' : '<span class="gc"></span>') + (only ? '' : '<span class="gw">' + (esc(g.t).replace(/ /g, '&nbsp;') || '&nbsp;') + '</span>') + '</span>').join('') + '</div>';
     });
     $('gSheet').innerHTML = html;
     if (!pickC && used.length) pickC = used[0];
@@ -1621,6 +1626,11 @@ const DSP = (() => {
   $('gEditBtn').addEventListener('click', () => openEditor(false));
   $('gCancel').addEventListener('click', () => { $('gEdit').hidden = true; });
   $('gSave').addEventListener('click', () => {
+    const pasted = $('gTextIn').value.trim();
+    if (/^https?:\/\/\S*#add=[A-Za-z0-9_-]+$/.test(pasted) || /^#add=[A-Za-z0-9_-]+$/.test(pasted)) {
+      songAdded = ''; importFromLink(pasted);
+      if (songAdded) { $('gEdit').hidden = true; drawSongList(); drawSong(); $('gTr').textContent = 'Added "' + songAdded + '" to your songs'; return; }
+    }
     const title = $('gTitleIn').value.trim() || 'Untitled song', text = $('gTextIn').value;
     if ($('gEdit').dataset.new) { const s = { id: 's' + Date.now(), title, text }; songs.push(s); curSong = s.id; }
     else { const s = song(); s.title = title; s.text = text; }
@@ -1632,7 +1642,28 @@ const DSP = (() => {
     songs = songs.filter(s => s.id !== curSong); if (!songs.length) songs = [SAMPLE];
     curSong = songs[0].id; saveSongs(); $('gEdit').hidden = true; pickC = null; drawSongList(); drawSong();
   });
+  // A song shared as a link (#add=...) is added to this device's song list
+  function importFromLink(from) {
+    const m = /#add=([A-Za-z0-9_-]+)/.exec(from == null ? (location.hash || '') : from);
+    if (!m) return;
+    try {
+      const b64 = m[1].replace(/-/g, '+').replace(/_/g, '/'), bin = atob(b64 + '==='.slice((b64.length + 3) % 4));
+      const data = JSON.parse(new TextDecoder().decode(Uint8Array.from(bin, c => c.charCodeAt(0))));
+      if (!data || typeof data.title !== 'string' || typeof data.text !== 'string') return;
+      const title = data.title.slice(0, 120), text = data.text.slice(0, 20000);
+      const same = songs.find(x => x.title === title);
+      if (same) same.text = text; else songs.push({ id: 's' + Date.now(), title, text });
+      curSong = (same || songs[songs.length - 1]).id; tr = 0; pickC = null;
+      saveSongs();
+      if (from == null) { try { history.replaceState(null, '', location.pathname + location.search + '#songs'); } catch (e) {} }
+      setTimeout(() => { showTab('songs'); }, 0);
+      songAdded = title;
+    } catch (e) {}
+  }
+  importFromLink();
   drawSongList(); drawSong();
+  if (songAdded) { $('gTr').textContent = 'Added "' + songAdded + '" to your songs'; }
+  window.addEventListener('hashchange', () => { songAdded = ''; importFromLink(); if (songAdded) { drawSongList(); drawSong(); $('gTr').textContent = 'Added "' + songAdded + '" to your songs'; } });
 
   // Test hook: lets a page script feed readings as if they came from the mic
   window.__fretboardEarFeed = r => { if (onReading) onReading(r); };
