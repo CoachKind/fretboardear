@@ -202,8 +202,8 @@ button.gc:focus-visible, .gchip:focus-visible { outline: 3px solid var(--bone); 
 input[type="text"], textarea { font: 1rem var(--body); color: var(--bone); background: var(--rosewood-deep); border: 1px solid var(--grain); border-radius: 10px; padding: 10px; width: 100%; }
 textarea { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .95rem; line-height: 1.4; }
 input[type="text"]:focus-visible, textarea:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
-.tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
-@media (max-width: 560px) { .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.tabs { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); }
+@media (max-width: 640px) { .tabs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 .brand { display: flex; align-items: center; gap: 10px; }
 .brand svg { flex: none; }
 .brand small { display: block; font-family: var(--display); font-weight: 600; font-size: .62rem; letter-spacing: .16em; color: var(--bone); text-transform: uppercase; margin-top: 3px; }
@@ -217,7 +217,29 @@ header { background: #FFFFFF; border-radius: 12px; padding: 10px 14px; align-ite
 .view { gap: 16px; }
 .card, .readout, .neck { border: 0 !important; border-radius: 12px !important; }
 #view-listen > section:first-child, #view-chords > section:first-child, #view-scales > section:first-child, #view-songs > section:first-child, #view-quiz > section:first-child, #view-practice > section:first-child { border-top: 6px solid var(--tab) !important; }
-#view-listen { --tab: #E8C34A; } #view-chords { --tab: #5AA9D6; } #view-scales { --tab: #E58B93; } #view-songs { --tab: #7CBF6F; } #view-quiz { --tab: #E8C34A; } #view-practice { --tab: #5AA9D6; }
+#view-listen { --tab: #E8C34A; } #view-chords { --tab: #5AA9D6; } #view-scales { --tab: #E58B93; } #view-songs { --tab: #7CBF6F; } #view-memos { --tab: #E58B93; } #view-quiz { --tab: #E8C34A; } #view-practice { --tab: #5AA9D6; }
+.mrec { display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.mrec h2 { align-self: flex-start; }
+.mrec .pickers, .mrec .togs { text-align: left; }
+.recbtn { width: 96px; height: 96px; border-radius: 50%; border: 6px solid #E2E5E9; background: #FFFFFF; display: grid; place-items: center; cursor: pointer; box-shadow: 0 4px 0 #D5D9DE; }
+.recbtn .dot { width: 58px; height: 58px; border-radius: 50%; background: var(--amber); transition: border-radius .15s, width .15s, height .15s; }
+.recbtn.on { border-color: rgba(46,133,64,.35); }
+.recbtn.on .dot { width: 34px; height: 34px; border-radius: 8px; }
+.recbtn:focus-visible { outline: 3px solid var(--bone); outline-offset: 3px; }
+.mlabel { font: 600 .85rem var(--display); color: var(--muted); }
+.mtime { font: 700 2rem var(--display); font-variant-numeric: tabular-nums; }
+.mrec .level { width: 100%; }
+.mlive { min-height: 2.6em; width: 100%; text-align: left; font-family: var(--hand); font-size: 1.35rem; line-height: 1.25; color: var(--kicker); white-space: pre-wrap; }
+.mlist { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 14px; }
+.memo { border: 1px solid #E2E5E9; border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.mhead { display: flex; flex-direction: column; gap: 2px; }
+.mtitle { font: 700 1rem var(--display) !important; border: 0 !important; padding: 2px 0 !important; background: transparent !important; }
+.mmeta { font-size: .8rem; color: var(--muted); }
+.memo audio { width: 100%; }
+.memo.fresh { border-color: var(--amber); box-shadow: 0 0 0 3px rgba(46,133,64,.18); }
+.mlab { display: flex; flex-direction: column; gap: 4px; font-size: .78rem; color: var(--muted); }
+.mtext { font-family: var(--body) !important; font-size: .95rem !important; }
+@media (prefers-reduced-motion: reduce) { .recbtn .dot { transition: none; } }
 </style>
 </head>
 <body>
@@ -231,6 +253,7 @@ header { background: #FFFFFF; border-radius: 12px; padding: 10px 14px; align-ite
     <button class="tab" role="tab" id="tab-chords" aria-controls="view-chords" aria-selected="false" type="button">Chords</button>
     <button class="tab" role="tab" id="tab-scales" aria-controls="view-scales" aria-selected="false" type="button">Scales</button>
     <button class="tab" role="tab" id="tab-songs" aria-controls="view-songs" aria-selected="false" type="button">Songs</button>
+    <button class="tab" role="tab" id="tab-memos" aria-controls="view-memos" aria-selected="false" type="button">Memos</button>
     <button class="tab" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" type="button">Quiz</button>
     <button class="tab" role="tab" id="tab-practice" aria-controls="view-practice" aria-selected="false" type="button">Practice</button>
   </nav>
@@ -388,6 +411,32 @@ header { background: #FFFFFF; border-radius: 12px; padding: 10px 14px; align-ite
         <div style="flex:2 1 300px"><h2>Piano</h2><div id="gPiano"></div><button class="small-btn" id="gHearP" type="button">Hear it</button></div>
       </div>
       <p class="why" style="color:var(--muted);font-size:.88rem">Same notes, two instruments. The green note is the root on both.</p>
+    </section>
+  </div>
+
+  <div class="view" id="view-memos" role="tabpanel" aria-labelledby="tab-memos" hidden>
+    <section class="card mrec">
+      <h2>Voice memo</h2>
+      <button type="button" class="recbtn" id="mRec" aria-label="Start recording"><span class="dot"></span></button>
+      <div id="mRecLabel" class="mlabel">Tap to record</div>
+      <div id="mTime" class="mtime">0:00</div>
+      <div class="level"><i id="mLvl"></i></div>
+      <div id="mLive" class="mlive" aria-live="polite"></div>
+      <div class="pickers" style="width:100%">
+        <label for="mTitle">Name it (optional)<input id="mTitle" type="text" autocomplete="off" placeholder="Like: chorus idea for Time of My Life"></label>
+        <label for="mSong">For a song<select id="mSong"></select></label>
+      </div>
+      <div class="togs" style="align-self:flex-start;margin-top:0;flex-direction:column;align-items:flex-start;gap:6px">
+        <label class="tog"><input type="checkbox" id="mTranscribe">Turn my words into text</label>
+        <label class="tog"><input type="checkbox" id="mShowLive">Show the words while I record (off: they appear when I stop)</label>
+      </div>
+      <p class="why" style="color:var(--muted);font-size:.85rem;margin:0">Long session? Keep Book of Kind open on screen. The screen stays awake while it records.</p>
+      <p id="mNote" class="why" style="color:var(--muted);font-size:.88rem;margin:0"></p>
+    </section>
+    <section class="card">
+      <h2>Your memos</h2>
+      <ol class="mlist" id="mList"></ol>
+      <p class="why" id="mStore" style="color:var(--muted);font-size:.85rem">Saved on this phone, inside Book of Kind. Use "Save or share audio" to keep a copy in Files, and paste the words into the song's Voice memos section in Notion.</p>
     </section>
   </div>
 
@@ -881,7 +930,7 @@ const DSP = (() => {
   };
 
   // ---------- Tabs ----------
-  const tabs = ['listen', 'chords', 'scales', 'songs', 'quiz', 'practice'];
+  const tabs = ['listen', 'chords', 'scales', 'songs', 'memos', 'quiz', 'practice'];
   function showTab(name) {
     tabs.forEach(t => { $('tab-' + t).setAttribute('aria-selected', t === name); $('view-' + t).hidden = t !== name; });
     try { location.hash = name === 'listen' ? '' : name; } catch (e) {}
@@ -1664,6 +1713,159 @@ const DSP = (() => {
   drawSongList(); drawSong();
   if (songAdded) { $('gTr').textContent = 'Added "' + songAdded + '" to your songs'; }
   window.addEventListener('hashchange', () => { songAdded = ''; importFromLink(); if (songAdded) { drawSongList(); drawSong(); $('gTr').textContent = 'Added "' + songAdded + '" to your songs'; } });
+
+
+  // ---------- Memos: record voice notes, kept on this device, with live transcription ----------
+  const MDB = 'bok-memos', MSTORE = 'memos';
+  let memoDb = null, memos = [], recMedia = null, recStream = null, recChunks = [], recT0 = 0, recClock = 0, recTimer = 0,
+    recog = null, recFinal = '', recInterim = '', recOn = false, recAnalyser = null, recCtx = null, recLevelRaf = 0, recogFailed = '';
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  function openDb() {
+    return new Promise((ok, no) => {
+      try {
+        const r = indexedDB.open(MDB, 1);
+        r.onupgradeneeded = () => { const db = r.result; if (!db.objectStoreNames.contains(MSTORE)) db.createObjectStore(MSTORE, { keyPath: 'id' }); };
+        r.onsuccess = () => ok(r.result); r.onerror = () => no(r.error);
+      } catch (e) { no(e); }
+    });
+  }
+  const tx = (mode, fn) => new Promise((ok, no) => { const t = memoDb.transaction(MSTORE, mode), st = t.objectStore(MSTORE); const res = fn(st); t.oncomplete = () => ok(res && res.result); t.onerror = () => no(t.error); });
+  async function loadMemos() {
+    try {
+      memoDb = memoDb || await openDb();
+      const all = await new Promise((ok, no) => { const r = memoDb.transaction(MSTORE).objectStore(MSTORE).getAll(); r.onsuccess = () => ok(r.result || []); r.onerror = () => no(r.error); });
+      memos = all.sort((a, b) => b.created - a.created);
+      try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (e) {}
+    } catch (e) { memos = []; $('mStore').textContent = 'This browser view cannot save recordings. Open Book of Kind from your home screen or in Safari.'; }
+    drawMemos();
+  }
+  const saveMemo = m => tx('readwrite', st => st.put(m));
+  const delMemo = id => tx('readwrite', st => st.delete(id));
+  const mmss = s => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const stamp = t => new Date(t).toLocaleString([], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+
+  function fillSongPick() {
+    $('mSong').innerHTML = '<option value="">No song yet</option>' + songs.map(s => '<option value="' + esc(s.id) + '">' + esc(s.title || 'Untitled') + '</option>').join('');
+  }
+  function drawMemos() {
+    fillSongPick();
+    const list = $('mList');
+    if (!memos.length) { list.innerHTML = '<p class="why" style="color:var(--muted)">No memos yet. Tap the green button and say your idea out loud, unfiltered.</p>'; return; }
+    list.innerHTML = memos.map(m => {
+      const song = songs.find(s => s.id === m.song);
+      return '<li class="memo" data-id="' + m.id + '"><div class="mhead"><input class="mtitle" type="text" aria-label="Memo title" value="' + esc(m.title) + '"><span class="mmeta">' + stamp(m.created) + ' · ' + mmss(m.duration || 0) + (song ? ' · ' + esc(song.title) : '') + '</span></div>' +
+        '<audio controls preload="none" data-a="' + m.id + '"></audio>' +
+        '<label class="mlab">Transcript<textarea class="mtext" rows="4" placeholder="No words were caught. You can type or paste them here, for example from the Voice Memos transcript.">' + esc(m.transcript || '') + '</textarea></label>' +
+        '<div class="qrow"><button type="button" class="small-btn" data-act="copy">Copy words</button><button type="button" class="small-btn" data-act="share">Save or share audio</button><button type="button" class="small-btn" data-act="del">Delete</button></div></li>';
+    }).join('');
+    list.querySelectorAll('audio').forEach(a => {
+      const m = memos.find(x => x.id === a.dataset.a);
+      a.addEventListener('play', () => { if (!a.src && m && m.blob) a.src = URL.createObjectURL(m.blob); }, { once: false });
+      if (m && m.blob) a.src = URL.createObjectURL(m.blob);
+    });
+  }
+  $('mList').addEventListener('change', async e => {
+    const li = e.target.closest('.memo'); if (!li) return;
+    const m = memos.find(x => x.id === li.dataset.id); if (!m) return;
+    if (e.target.classList.contains('mtitle')) m.title = e.target.value.trim() || m.title;
+    if (e.target.classList.contains('mtext')) m.transcript = e.target.value;
+    try { await saveMemo(m); } catch (err) {}
+  });
+  $('mList').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-act]'); if (!b) return;
+    const li = b.closest('.memo'), m = memos.find(x => x.id === li.dataset.id); if (!m) return;
+    if (b.dataset.act === 'copy') {
+      const text = (m.title ? m.title + '\n' + stamp(m.created) + '\n\n' : '') + (li.querySelector('.mtext').value || '');
+      try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch (err) { li.querySelector('.mtext').select(); b.textContent = 'Selected, press copy'; }
+      setTimeout(() => { b.textContent = 'Copy words'; }, 1800);
+    } else if (b.dataset.act === 'share') {
+      const ext = /mp4|aac|m4a/.test(m.mime || '') ? 'm4a' : /ogg/.test(m.mime || '') ? 'ogg' : 'webm';
+      const file = new File([m.blob], (m.title || 'memo').replace(/[^\w\- ]+/g, '').trim().slice(0, 60) + '.' + ext, { type: m.mime || 'audio/mp4' });
+      try {
+        if (navigator.canShare && navigator.canShare({ files: [file] })) await navigator.share({ files: [file], title: m.title });
+        else { const a = document.createElement('a'); a.href = URL.createObjectURL(file); a.download = file.name; a.click(); }
+      } catch (err) {}
+    } else if (b.dataset.act === 'del') {
+      if (b.dataset.armed) { try { await delMemo(m.id); } catch (err) {} memos = memos.filter(x => x.id !== m.id); drawMemos(); }
+      else { b.dataset.armed = '1'; b.textContent = 'Tap again to delete'; setTimeout(() => { if (b.isConnected) { b.textContent = 'Delete'; delete b.dataset.armed; } }, 3000); }
+    }
+  });
+
+  function startRecog() {
+    recFinal = ''; recInterim = ''; recogFailed = '';
+    if (!SR || !$('mTranscribe').checked) { drawLive(); return; }
+    try {
+      recog = new SR(); recog.continuous = true; recog.interimResults = true; recog.lang = navigator.language || 'en-US';
+      recog.onresult = ev => {
+        recInterim = '';
+        for (let i = ev.resultIndex; i < ev.results.length; i++) { const r = ev.results[i]; if (r.isFinal) recFinal += (recFinal && !/\s$/.test(recFinal) ? ' ' : '') + r[0].transcript.trim(); else recInterim += r[0].transcript; }
+        drawLive();
+      };
+      recog.onerror = ev => { if (ev.error === 'no-speech' || ev.error === 'aborted') return; recogFailed = ev.error === 'not-allowed' || ev.error === 'service-not-allowed' ? 'Speech to text is turned off. On iPhone, turn on Dictation in Settings, General, Keyboard.' : 'Speech to text stopped (' + ev.error + '). The recording keeps going.'; drawLive(); };
+      recog.onend = () => { if (recOn && !recogFailed) { try { recog.start(); } catch (e) {} } };
+      recog.start();
+    } catch (e) { recogFailed = 'Speech to text is not available here. The recording still works.'; }
+    drawLive();
+  }
+  function drawLive() {
+    const t = (recFinal + ' ' + recInterim).trim();
+    const capturing = SR && $('mTranscribe').checked && !recogFailed;
+    if (recOn && !$('mShowLive').checked) $('mLive').textContent = capturing ? 'Recording and catching your words. They appear when you stop.' : '';
+    else $('mLive').textContent = t || (recOn && capturing ? 'Listening for words…' : '');
+    $('mNote').textContent = recogFailed || (!SR ? 'This browser has no built-in speech to text, so only the audio is saved. You can paste words in later.' : '');
+  }
+  async function startRec() {
+    if (!window.MediaRecorder || !navigator.mediaDevices) { $('mNote').textContent = 'This view cannot record. Open Book of Kind from your home screen or in Safari.'; return; }
+    if (ctx) stopLive();
+    try { recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    catch (e) { $('mNote').textContent = e && e.name === 'NotAllowedError' ? 'Microphone permission was declined. Allow it in Settings, then try again.' : 'This view cannot use the microphone. Open Book of Kind from your home screen or in Safari.'; return; }
+    const type = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(t => MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported(t)) || '';
+    recMedia = new MediaRecorder(recStream, type ? { mimeType: type } : undefined);
+    recChunks = []; recMedia.ondataavailable = ev => { if (ev.data && ev.data.size) recChunks.push(ev.data); };
+    recMedia.onstop = finishRec;
+    recMedia.start(1000); recOn = true; recT0 = performance.now();
+    try { recCtx = new AC(); const src = recCtx.createMediaStreamSource(recStream); recAnalyser = recCtx.createAnalyser(); recAnalyser.fftSize = 1024; src.connect(recAnalyser); } catch (e) { recAnalyser = null; }
+    const buf = new Float32Array(1024);
+    const level = () => { recLevelRaf = requestAnimationFrame(level); if (!recAnalyser) return; recAnalyser.getFloatTimeDomainData(buf); let pk = 0; for (const v of buf) pk = Math.max(pk, Math.abs(v)); $('mLvl').style.width = Math.min(100, pk * 160) + '%'; };
+    level();
+    recClock = setInterval(() => { $('mTime').textContent = mmss((performance.now() - recT0) / 1000); }, 250);
+    try { wake = navigator.wakeLock ? await navigator.wakeLock.request('screen') : null; } catch (e) {}
+    $('mRec').classList.add('on'); $('mRec').setAttribute('aria-label', 'Stop recording'); $('mRecLabel').textContent = 'Tap to stop';
+    startRecog();
+  }
+  function stopRec() {
+    if (!recOn) return;
+    recOn = false;
+    try { recog && recog.stop(); } catch (e) {}
+    try { recMedia && recMedia.state !== 'inactive' && recMedia.stop(); } catch (e) { finishRec(); }
+    clearInterval(recClock); cancelAnimationFrame(recLevelRaf); $('mLvl').style.width = '0';
+    $('mRec').classList.remove('on'); $('mRec').setAttribute('aria-label', 'Start recording'); $('mRecLabel').textContent = 'Tap to record';
+  }
+  async function finishRec() {
+    const dur = (performance.now() - recT0) / 1000;
+    try { recStream && recStream.getTracks().forEach(t => t.stop()); } catch (e) {}
+    try { recCtx && recCtx.close(); } catch (e) {}
+    try { wake && wake.release(); } catch (e) {}
+    recStream = null; recCtx = null; recAnalyser = null;
+    if (!recChunks.length) return;
+    const mime = (recMedia && recMedia.mimeType) || 'audio/mp4';
+    // give speech to text a moment to deliver its last words
+    await new Promise(r => setTimeout(r, 700));
+    const words = (recFinal + ' ' + recInterim).trim();
+    const m = { id: 'm' + Date.now(), created: Date.now(), duration: dur, mime, blob: new Blob(recChunks, { type: mime }), transcript: words,
+      title: $('mTitle').value.trim() || 'Memo ' + stamp(Date.now()), song: $('mSong').value || '' };
+    try { memoDb = memoDb || await openDb(); await saveMemo(m); } catch (e) { $('mNote').textContent = 'The recording could not be saved on this device.'; }
+    memos.unshift(m); $('mTitle').value = ''; $('mTime').textContent = '0:00'; $('mLive').textContent = '';
+    drawMemos();
+    const first = $('mList').querySelector('.memo');
+    if (first) { first.classList.add('fresh'); try { first.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+    $('mNote').textContent = words ? 'Saved. Your words are under the recording.' : (recogFailed || 'Saved. No words were caught, so you can type or paste them under the recording.');
+  }
+  $('mRec').addEventListener('click', () => { recOn ? stopRec() : startRec(); });
+  $('mTranscribe').checked = !!SR;
+  if (!SR) { $('mTranscribe').disabled = true; }
+  $('tab-memos').addEventListener('click', () => { fillSongPick(); });
+  loadMemos();
 
   // Test hook: lets a page script feed readings as if they came from the mic
   window.__fretboardEarFeed = r => { if (onReading) onReading(r); };

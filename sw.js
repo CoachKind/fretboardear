@@ -1,6 +1,6 @@
 // Keeps Book of Kind working offline. The page itself loads fresh from the web when online,
 // so updates show right away; everything falls back to the saved copy when offline.
-const CACHE = 'bok-v4';
+const CACHE = 'bok-v5';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
