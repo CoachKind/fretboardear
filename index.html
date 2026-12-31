@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fretboard Ear</title>
+<title>Book of Kind</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
@@ -165,18 +165,45 @@ pre.tab-out { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consola
 #pResult[hidden] { display: none; }
 #pResult.miss { border-color: var(--amber); }
 #pResult b { font-family: var(--display); font-weight: 500; font-size: 1.15rem; }
+.gchips { display: flex; flex-wrap: wrap; gap: 8px; }
+.gchip { font: 600 1.05rem var(--display); color: var(--bone); background: var(--rosewood-deep); border: 1px solid var(--grain); border-radius: 10px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+.gchip.on, .gc.on { border-color: var(--amber); color: var(--amber); }
+.gsheet { font-size: 1.05rem; line-height: 1.3; }
+.gline { display: flex; flex-wrap: wrap; align-items: flex-end; margin: 0 0 6px; }
+.gseg { display: inline-flex; flex-direction: column; white-space: pre; }
+.gc { font: 600 .95rem var(--display); color: var(--amber); background: transparent; border: 0; padding: 0 6px 0 0; min-height: 1.35em; text-align: left; cursor: pointer; }
+span.gc { cursor: default; }
+.gc.bad { color: var(--muted); text-decoration: line-through; }
+button.gc { border-bottom: 1px dashed transparent; }
+button.gc:hover { border-bottom-color: var(--amber); }
+button.gc:focus-visible, .gchip:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+.gw { color: var(--bone); }
+.glabel { font-family: var(--display); font-weight: 500; text-transform: uppercase; letter-spacing: .08em; font-size: .85rem; color: var(--teal); margin: 6px 0 4px; }
+.gblank { height: 10px; }
+.ginst { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 12px; align-items: flex-start; }
+.ginst > div { flex: 1 1 170px; min-width: 0; display: flex; flex-direction: column; gap: 6px; align-items: flex-start; }
+.gcap { font-size: .82rem; color: var(--muted); }
+input[type="text"], textarea { font: 1rem var(--body); color: var(--bone); background: var(--rosewood-deep); border: 1px solid var(--grain); border-radius: 10px; padding: 10px; width: 100%; }
+textarea { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; font-size: .95rem; line-height: 1.4; }
+input[type="text"]:focus-visible, textarea:focus-visible { outline: 3px solid var(--bone); outline-offset: 2px; }
+.tabs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+@media (max-width: 560px) { .tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.brand { display: flex; align-items: center; gap: 10px; }
+.brand svg { flex: none; }
+.brand small { display: block; font-family: var(--body); font-size: .72rem; letter-spacing: .04em; color: var(--muted); text-transform: none; font-weight: 400; }
 </style>
 </head>
 <body>
 <main>
   <header>
-    <h1>Fretboard <span>Ear</span></h1>
+    <div class="brand"><svg width="30" height="36" viewBox="0 0 30 36" aria-hidden="true"><rect x="1" y="1" width="28" height="34" rx="3" fill="#1a100e" stroke="#f1e6d3" stroke-width="1.5"/><path d="M5 6 l4 3 l-3 2 l5 1 l-4 3 l6 0 l-5 4 l5 1 l-4 3 l6 2 l-6 2 l4 3" fill="none" stroke="#f1e6d3" stroke-width="1.2" opacity=".75"/><rect x="11" y="13" width="15" height="9" rx="1" fill="#f1e6d3"/><rect x="13" y="16" width="11" height="1.4" fill="#1a100e"/><rect x="13" y="18.6" width="8" height="1.4" fill="#1a100e"/></svg><h1>Book of <span>Kind</span><small>Guitar, piano and songwriting</small></h1></div>
     <span class="pill" id="pill"><i></i><span id="status">Example reading</span></span>
   </header>
   <nav class="tabs" role="tablist" aria-label="Tools">
     <button class="tab" role="tab" id="tab-listen" aria-controls="view-listen" aria-selected="true" type="button">Listen</button>
     <button class="tab" role="tab" id="tab-chords" aria-controls="view-chords" aria-selected="false" type="button">Chords</button>
     <button class="tab" role="tab" id="tab-scales" aria-controls="view-scales" aria-selected="false" type="button">Scales</button>
+    <button class="tab" role="tab" id="tab-songs" aria-controls="view-songs" aria-selected="false" type="button">Songs</button>
     <button class="tab" role="tab" id="tab-quiz" aria-controls="view-quiz" aria-selected="false" type="button">Quiz</button>
     <button class="tab" role="tab" id="tab-practice" aria-controls="view-practice" aria-selected="false" type="button">Practice</button>
   </nav>
@@ -294,6 +321,46 @@ pre.tab-out { margin: 0; font: 15px/1.35 ui-monospace, "SF Mono", Menlo, Consola
       <div class="tabhead"><h2 id="sTabTitle">Tab</h2><span style="display:flex;gap:8px"><button class="small-btn" id="sCopy" type="button">Copy tab</button><button class="small-btn" id="sPractice" type="button">Practice this</button></span></div>
       <div class="scroll"><pre class="tab-out" id="sTab"></pre></div>
       <p class="why" id="sTabNote" style="color:var(--muted);font-size:.88rem"></p>
+    </section>
+  </div>
+
+  <div class="view" id="view-songs" role="tabpanel" aria-labelledby="tab-songs" hidden>
+    <section class="card">
+      <div class="pickers">
+        <label for="gList">Song<select id="gList"></select></label>
+      </div>
+      <div class="qrow" style="margin-top:10px">
+        <button class="small-btn" id="gNew" type="button">New song</button>
+        <button class="small-btn" id="gEditBtn" type="button">Edit</button>
+        <span style="flex:1"></span>
+        <button class="small-btn" id="gDown" type="button" aria-label="Transpose down a half step">− ½ step</button>
+        <button class="small-btn" id="gUp" type="button" aria-label="Transpose up a half step">+ ½ step</button>
+      </div>
+      <div class="togs"><span id="gTr">Original key</span><label class="tog"><input type="checkbox" id="gFlats">Use flats (Db, Gb, Ab)</label></div>
+    </section>
+    <section class="card" id="gEdit" hidden>
+      <div class="pickers" style="flex-direction:column">
+        <label for="gTitleIn">Title<input id="gTitleIn" type="text" autocomplete="off"></label>
+        <label for="gTextIn">Lyrics and chords<textarea id="gTextIn" rows="12" spellcheck="false" placeholder="[C]Paste your working lyrics from Notion, with [G]chords in brackets"></textarea></label>
+      </div>
+      <p class="why" style="color:var(--muted);font-size:.88rem">Copy the Working lyrics section from a song page in your <a href="https://app.notion.com/p/447d2f3f8b358166bd80fd1b035609dd" style="color:var(--amber)">Songwriting HQ</a>. Put each chord in square brackets right before the word it lands on, like [Am]. A line of chords above the words also works. Lines like [Verse] or Chorus: become section labels.</p>
+      <div class="qrow"><button class="btn primary" id="gSave" type="button">Save</button><button class="btn" id="gCancel" type="button">Cancel</button><button class="btn" id="gDel" type="button">Delete song</button></div>
+    </section>
+    <section class="card">
+      <h2>Chords in this song</h2>
+      <div class="gchips" id="gChips"></div>
+    </section>
+    <section class="card">
+      <div class="scroll"><div class="gsheet" id="gSheet"></div></div>
+    </section>
+    <section class="card" id="gChordCard">
+      <div class="title" id="gName">C<small>major</small></div>
+      <div class="chips" id="gNotes"></div>
+      <div class="ginst">
+        <div><h2>Guitar</h2><div id="gGuitar"></div><button class="small-btn" id="gHearG" type="button">Hear it</button></div>
+        <div style="flex:2 1 300px"><h2>Piano</h2><div id="gPiano"></div><button class="small-btn" id="gHearP" type="button">Hear it</button></div>
+      </div>
+      <p class="why" style="color:var(--muted);font-size:.88rem">Same notes, two instruments. The amber note is the root on both.</p>
     </section>
   </div>
 
@@ -785,7 +852,7 @@ const DSP = (() => {
   };
 
   // ---------- Tabs ----------
-  const tabs = ['listen', 'chords', 'scales', 'quiz', 'practice'];
+  const tabs = ['listen', 'chords', 'scales', 'songs', 'quiz', 'practice'];
   function showTab(name) {
     tabs.forEach(t => { $('tab-' + t).setAttribute('aria-selected', t === name); $('view-' + t).hidden = t !== name; });
     try { location.hash = name === 'listen' ? '' : name; } catch (e) {}
@@ -1332,6 +1399,215 @@ const DSP = (() => {
     openLesson('free', 0); showTab('practice');
   });
   openLesson(nextUp(), [0, 1, 2, 3].find(k => !doneOf(nextUp()).includes(k)) ?? 0);
+
+  // ---------- Songs: lyrics with chords, each chord on guitar and piano ----------
+  const QINT = { '': [0, 4, 7], m: [0, 3, 7], '7': [0, 4, 7, 10], maj7: [0, 4, 7, 11], m7: [0, 3, 7, 10], sus2: [0, 2, 7], sus4: [0, 5, 7], sus: [0, 5, 7], dim: [0, 3, 6], aug: [0, 4, 8], add9: [0, 4, 7, 14], '6': [0, 4, 7, 9], m6: [0, 3, 7, 9], '9': [0, 4, 7, 10, 14], '5': [0, 7], m9: [0, 3, 7, 10, 14], '7sus4': [0, 5, 7, 10] };
+  const QWORD = { '': 'major', m: 'minor', '7': 'dominant 7th', maj7: 'major 7th', m7: 'minor 7th', sus2: 'suspended 2nd', sus4: 'suspended 4th', sus: 'suspended 4th', dim: 'diminished', aug: 'augmented', add9: 'add 9', '6': 'major 6th', m6: 'minor 6th', '9': 'dominant 9th', '5': 'power chord', m9: 'minor 9th', '7sus4': '7 suspended 4th' };
+  const IVW = { 0: 'R', 2: '2', 3: 'b3', 4: '3', 5: '4', 6: 'b5', 7: '5', 8: '#5', 9: '6', 10: 'b7', 11: '7', 14: '9' };
+  const QALIAS = { min: 'm', '-': 'm', M7: 'maj7', ma7: 'maj7', Maj7: 'maj7', min7: 'm7', '-7': 'm7', '°': 'dim', '+': 'aug', '2': 'sus2', '4': 'sus4', add2: 'add9' };
+  const CHORD_RE = /^([A-G])([#b♯♭]?)([^/\s]*)(?:\/([A-G][#b♯♭]?))?$/;
+  function parseChord(tok) {
+    const m = CHORD_RE.exec(tok.trim()); if (!m) return null;
+    let q = m[3]; q = QALIAS[q] != null ? QALIAS[q] : q;
+    if (!(q in QINT)) return null;
+    const acc = m[2].replace('♯', '#').replace('♭', 'b');
+    return { root: pcOf(m[1] + acc), rootName: m[1] + acc, q, bass: m[4] ? pcOf(m[4].replace('♯', '#').replace('♭', 'b')) : null, raw: tok.trim() };
+  }
+  const SHARPN = ['C', 'C#', 'D', 'Eb', 'E', 'F', 'F#', 'G', 'G#', 'A', 'Bb', 'B'];
+  const FLATN = ['C', 'Db', 'D', 'Eb', 'E', 'F', 'Gb', 'G', 'Ab', 'A', 'Bb', 'B'];
+  let songFlats = false;
+  const nameOf = pc => (songFlats ? FLATN : SHARPN)[((pc % 12) + 12) % 12];
+  const chordName = (c, t) => nameOf(c.root + t) + c.q + (c.bass != null ? '/' + nameOf(c.bass + t) : '');
+
+  // Open shapes, low E to high e (null = muted). Anything else gets a movable E or A barre shape.
+  const OPENS = {
+    'C': [null, 3, 2, 0, 1, 0], 'D': [null, null, 0, 2, 3, 2], 'E': [0, 2, 2, 1, 0, 0], 'G': [3, 2, 0, 0, 0, 3], 'A': [null, 0, 2, 2, 2, 0],
+    'Am': [null, 0, 2, 2, 1, 0], 'Em': [0, 2, 2, 0, 0, 0], 'Dm': [null, null, 0, 2, 3, 1],
+    'C7': [null, 3, 2, 3, 1, 0], 'D7': [null, null, 0, 2, 1, 2], 'E7': [0, 2, 0, 1, 0, 0], 'G7': [3, 2, 0, 0, 0, 1], 'A7': [null, 0, 2, 0, 2, 0], 'B7': [null, 2, 1, 2, 0, 2],
+    'Am7': [null, 0, 2, 0, 1, 0], 'Em7': [0, 2, 0, 0, 0, 0], 'Dm7': [null, null, 0, 2, 1, 1],
+    'Cmaj7': [null, 3, 2, 0, 0, 0], 'Dmaj7': [null, null, 0, 2, 2, 2], 'Fmaj7': [null, null, 3, 2, 1, 0], 'Gmaj7': [3, 2, 0, 0, 0, 2], 'Amaj7': [null, 0, 2, 1, 2, 0],
+    'Asus2': [null, 0, 2, 2, 0, 0], 'Asus4': [null, 0, 2, 2, 3, 0], 'Dsus2': [null, null, 0, 2, 3, 0], 'Dsus4': [null, null, 0, 2, 3, 3], 'Esus4': [0, 2, 2, 2, 0, 0],
+    'Cadd9': [null, 3, 2, 0, 3, 0], 'E5': [0, 2, 2, null, null, null], 'A5': [null, 0, 2, 2, null, null]
+  };
+  const ESH = { '': [0, 2, 2, 1, 0, 0], m: [0, 2, 2, 0, 0, 0], '7': [0, 2, 0, 1, 0, 0], m7: [0, 2, 0, 0, 0, 0], maj7: [0, null, 1, 1, 0, null], sus4: [0, 2, 2, 2, 0, 0], sus: [0, 2, 2, 2, 0, 0], '5': [0, 2, 2, null, null, null], '7sus4': [0, 2, 0, 2, 0, 0], '6': [0, null, -1, 1, 0, null], m6: [0, null, -1, 0, 0, null] };
+  const ASH = { '': [null, 0, 2, 2, 2, 0], m: [null, 0, 2, 2, 1, 0], '7': [null, 0, 2, 0, 2, 0], m7: [null, 0, 2, 0, 1, 0], maj7: [null, 0, 2, 1, 2, 0], sus2: [null, 0, 2, 2, 0, 0], sus4: [null, 0, 2, 2, 3, 0], sus: [null, 0, 2, 2, 3, 0], dim: [null, 0, 1, 2, 1, null], add9: [null, 0, 2, 4, 2, 0], '5': [null, 0, 2, 2, null, null], '9': [null, 0, -1, 0, 0, 0], aug: [null, 0, 3, 2, 2, 1], m9: [null, 0, -2, 0, 0, 0], '6': [null, 0, 2, 2, 2, 2], m6: [null, 0, 2, 2, 1, 2], '7sus4': [null, 0, 2, 0, 3, 0] };
+  function guitarShape(root, q) {
+    const key = SHARPN[root] + q, keyF = FLATN[root] + q;
+    if (OPENS[key]) return { frets: OPENS[key], kind: 'Open chord' };
+    if (OPENS[keyF]) return { frets: OPENS[keyF], kind: 'Open chord' };
+    const opts = [];
+    const eRoot = (root - 4 + 12) % 12 || 12, aRoot = (root - 9 + 12) % 12 || 12;
+    const place = (sh, r, kind) => {
+      let fr = sh.map(f => f == null ? null : f + r);
+      if (Math.min(...fr.filter(f => f != null)) < 0) fr = fr.map(f => f == null ? null : f + 12);
+      opts.push({ frets: fr, kind, lo: Math.min(...fr.filter(f => f != null)) });
+    };
+    if (ESH[q]) place(ESH[q], eRoot, 'E-shape barre, root on low E');
+    if (ASH[q]) place(ASH[q], aRoot, 'A-shape barre, root on the A string');
+    opts.sort((a, b) => a.lo - b.lo);
+    return opts[0] || null;
+  }
+  const LOWS = [40, 45, 50, 55, 59, 64];
+  function guitarSvg(shape, root) {
+    const fr = shape.frets, used = fr.filter(f => f != null && f > 0), lo = used.length ? Math.min(...used) : 1, hi = used.length ? Math.max(...used) : 1;
+    const start = hi <= 4 ? 1 : lo, nf = Math.max(4, hi - start + 1);
+    const W = 170, x0 = 34, sx = 22, y0 = 30, cell = 26, H = y0 + nf * cell + 14;
+    let o = '<svg viewBox="0 0 ' + W + ' ' + H + '" width="170" role="img" aria-label="Guitar chord diagram">';
+    for (let s = 0; s < 6; s++) o += '<line x1="' + (x0 + s * sx) + '" y1="' + y0 + '" x2="' + (x0 + s * sx) + '" y2="' + (y0 + nf * cell) + '" stroke="#bdb6a8" stroke-width="' + (1.6 - s * 0.15) + '"/>';
+    for (let i = 0; i <= nf; i++) o += '<line x1="' + x0 + '" y1="' + (y0 + i * cell) + '" x2="' + (x0 + 5 * sx) + '" y2="' + (y0 + i * cell) + '" stroke="' + (i === 0 && start === 1 ? '#f1e6d3' : '#7d6453') + '" stroke-width="' + (i === 0 && start === 1 ? 5 : 1.3) + '"/>';
+    if (start > 1) o += '<text x="' + (x0 - 8) + '" y="' + (y0 + cell * 0.5 + 4) + '" text-anchor="end" font-size="12" font-weight="700" fill="#f1e6d3" font-family="DM Sans, sans-serif">' + start + 'fr</text>';
+    const minF = Math.min(...used);
+    const bs = fr.map((f, s) => f === minF ? s : -1).filter(s => s >= 0);
+    if (start > 1 && bs.length >= 3) o += '<rect x="' + (x0 + bs[0] * sx - 9) + '" y="' + (y0 + (minF - start + 0.5) * cell - 9) + '" width="' + ((bs[bs.length - 1] - bs[0]) * sx + 18) + '" height="18" rx="9" fill="#f1e6d3" opacity=".18"/>';
+    fr.forEach((f, s) => {
+      const x = x0 + s * sx;
+      if (f == null) { o += '<text x="' + x + '" y="' + (y0 - 9) + '" text-anchor="middle" font-size="13" fill="#b89f88" font-family="DM Sans, sans-serif">×</text>'; return; }
+      const iv = ((LOWS[s] + f - root) % 12 + 12) % 12, lab = IVW[iv] || '', isR = iv === 0;
+      if (f === 0) { o += '<circle cx="' + x + '" cy="' + (y0 - 13) + '" r="6.5" fill="none" stroke="' + (isR ? '#f2a93b' : '#bdb6a8') + '" stroke-width="1.8"/>'; return; }
+      const y = y0 + (f - start + 0.5) * cell;
+      o += '<circle cx="' + x + '" cy="' + y + '" r="9.5" fill="' + (isR ? '#f2a93b' : '#4fb3a9') + '"/><text x="' + x + '" y="' + (y + 3.6) + '" text-anchor="middle" font-size="' + (lab.length > 1 ? 8.5 : 10) + '" font-weight="700" fill="#1a100e" font-family="DM Sans, sans-serif">' + lab + '</text>';
+    });
+    return o + '</svg>';
+  }
+  function pianoSvg(midis, root) {
+    const startM = Math.floor(Math.min(...midis) / 12) * 12, endM = Math.floor(Math.max(...midis) / 12) * 12 + 11, whites = [];
+    for (let m = startM; m <= endM; m++) if (![1, 3, 6, 8, 10].includes(m % 12)) whites.push(m);
+    const ww = 22, W = whites.length * ww, H = 110;
+    let o = '<svg viewBox="0 0 ' + W + ' ' + (H + 18) + '" width="100%" role="img" aria-label="Piano keyboard with the chord notes marked" style="max-width:' + (W * 1.3) + 'px">';
+    const on = new Set(midis);
+    whites.forEach((m, i) => {
+      const hit = on.has(m), isR = hit && (m - root) % 12 === 0;
+      o += '<rect x="' + (i * ww) + '" y="0" width="' + (ww - 1) + '" height="' + H + '" rx="3" fill="' + (hit ? (isR ? '#f2a93b' : '#4fb3a9') : '#f1e6d3') + '"/>';
+      if (hit) o += '<text x="' + (i * ww + ww / 2 - .5) + '" y="' + (H - 9) + '" text-anchor="middle" font-size="9" font-weight="700" fill="#1a100e" font-family="DM Sans, sans-serif">' + nameOf(m) + '</text>';
+      if (m % 12 === 0) o += '<text x="' + (i * ww + ww / 2) + '" y="' + (H + 13) + '" text-anchor="middle" font-size="8.5" fill="#b89f88" font-family="DM Sans, sans-serif">C' + (Math.floor(m / 12) - 1) + '</text>';
+    });
+    whites.forEach((m, i) => {
+      const b = m + 1; if ([1, 3, 6, 8, 10].includes(b % 12) && b <= endM) {
+        const hit = on.has(b), isR = hit && (b - root) % 12 === 0, x = (i + 1) * ww - 7;
+        o += '<rect x="' + x + '" y="0" width="13" height="66" rx="2" fill="' + (hit ? (isR ? '#f2a93b' : '#4fb3a9') : '#1a100e') + '" stroke="#1a100e"/>';
+        if (hit) o += '<text x="' + (x + 6.5) + '" y="58" text-anchor="middle" font-size="7" font-weight="700" fill="#1a100e" font-family="DM Sans, sans-serif">' + nameOf(b) + '</text>';
+      }
+    });
+    return o + '</svg>';
+  }
+  // Tap to hear it: a quick strum for guitar, a block chord for piano
+  let hearCtx = null;
+  function hear(midis, strum) {
+    try {
+      hearCtx = hearCtx || new AC();
+      hearCtx.resume && hearCtx.resume();
+      const t0 = hearCtx.currentTime + 0.03;
+      midis.forEach((m, i) => {
+        const o = hearCtx.createOscillator(), g = hearCtx.createGain(), t = t0 + (strum ? i * 0.045 : 0);
+        o.type = strum ? 'triangle' : 'sine'; o.frequency.value = 440 * Math.pow(2, (m - 69) / 12);
+        g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.18 / Math.sqrt(midis.length), t + 0.01); g.gain.exponentialRampToValueAtTime(0.0008, t + (strum ? 1.8 : 1.4));
+        o.connect(g); g.connect(hearCtx.destination); o.start(t); o.stop(t + 2);
+      });
+    } catch (e) {}
+  }
+
+  // Song text: [C]inline chords, or a line of chords above the words
+  const isChordLine = line => { const toks = line.trim().split(/\s+/).filter(Boolean); return toks.length > 0 && toks.every(t => parseChord(t) || /^[|\-x%]+$/.test(t) || /^\(?x\d\)?$/i.test(t)); };
+  function parseSong(text) {
+    const lines = text.replace(/\r/g, '').split('\n'), out = [];
+    for (let i = 0; i < lines.length; i++) {
+      const L = lines[i];
+      if (!L.trim()) { out.push({ blank: true }); continue; }
+      if (/^\s*(\[[^\]]*\]|\{[^}]*\})\s*$/.test(L) && !parseChord(L.trim().slice(1, -1))) { out.push({ label: L.trim().replace(/^[[{]|[\]}]$/g, '').replace(/^(c|comment|title|t):\s*/i, '') }); continue; }
+      if (/^\s*[A-Za-z ]+\d*:\s*$/.test(L)) { out.push({ label: L.trim().replace(/:$/, '') }); continue; }
+      if (isChordLine(L)) {
+        const next = lines[i + 1];
+        const words = next != null && next.trim() && !isChordLine(next) && !/\[[^\]]+\]/.test(next) ? next : null;
+        const segs = [], re = /\S+/g; let m, positions = [];
+        while ((m = re.exec(L))) positions.push([m.index, m[0]]);
+        if (words != null) {
+          i++;
+          if (positions[0][0] > 0) segs.push({ c: null, t: words.slice(0, positions[0][0]) });
+          positions.forEach(([p, tok], k) => { const end = k + 1 < positions.length ? positions[k + 1][0] : Math.max(words.length, p + 1); segs.push({ c: parseChord(tok), raw: tok, t: words.slice(p, end) || ' ' }); });
+        } else positions.forEach(([p, tok]) => segs.push({ c: parseChord(tok), raw: tok, t: '  ' }));
+        out.push({ segs }); continue;
+      }
+      const segs = [], re = /\[([^\]]+)\]/g; let last = 0, m, cur = null, rawCur = null;
+      while ((m = re.exec(L))) { const t = L.slice(last, m.index); if (t || cur) segs.push({ c: cur, raw: rawCur, t }); cur = parseChord(m[1]); rawCur = m[1]; last = m.index + m[0].length; }
+      segs.push({ c: cur, raw: rawCur, t: L.slice(last) });
+      out.push({ segs });
+    }
+    return out;
+  }
+  const SKEY = 'bok-songs';
+  const SAMPLE = { id: 's1', title: 'Kindness Binds (practice sketch)', text: '[Verse]\n[C]Kindness binds us [G]back together\n[Am]Lift each other [F]when we fall\n[C]Hold the line through [G]stormy weather\n[F]Love is [G]louder than it [C]all\n\n[Chorus]\n[F]We the [G]people, [Em]side by [Am]side\n[F]Every [G]heart an [C]open door' };
+  let songs = []; try { songs = JSON.parse(localStorage.getItem(SKEY) || 'null') || []; } catch (e) { songs = []; }
+  if (!songs.length) songs = [SAMPLE];
+  const saveSongs = () => { try { localStorage.setItem(SKEY, JSON.stringify(songs)); } catch (e) {} };
+  let curSong = songs[0].id, tr = 0, pickC = null, editing = false;
+  function song() { return songs.find(s => s.id === curSong) || songs[0]; }
+  function drawSongList() {
+    fillOpts($('gList'), songs.map(s => [s.id, s.title || 'Untitled']));
+    $('gList').value = song().id;
+  }
+  function drawSong() {
+    const s = song(), parsed = parseSong(s.text);
+    $('gTr').textContent = tr === 0 ? 'Original key' : (tr > 0 ? '+' : '') + tr + ' half step' + (Math.abs(tr) === 1 ? '' : 's');
+    const used = []; parsed.forEach(l => (l.segs || []).forEach(g => { if (g.c && !used.some(u => chordName(u, 0) === chordName(g.c, 0))) used.push(g.c); }));
+    $('gChips').innerHTML = used.length ? used.map((c, i) => '<button type="button" class="gchip" data-u="' + i + '">' + esc(pretty(chordName(c, tr))) + '</button>').join('') : '<span style="color:var(--muted)">No chords found yet. Put chords in square brackets, like [C].</span>';
+    $('gChips').onclick = e => { const b = e.target.closest('.gchip'); if (b) showChord(used[+b.dataset.u]); };
+    let html = '';
+    parsed.forEach(l => {
+      if (l.blank) { html += '<div class="gblank"></div>'; return; }
+      if (l.label) { html += '<div class="glabel">' + esc(l.label) + '</div>'; return; }
+      html += '<div class="gline">' + l.segs.map(g => '<span class="gseg">' + (g.c ? '<button type="button" class="gc" data-ch="' + esc(chordName(g.c, 0)) + '">' + esc(pretty(chordName(g.c, tr))) + '</button>' : g.raw ? '<span class="gc bad">' + esc(g.raw) + '</span>' : '<span class="gc"></span>') + '<span class="gw">' + (esc(g.t).replace(/ /g, '&nbsp;') || '&nbsp;') + '</span></span>').join('') + '</div>';
+    });
+    $('gSheet').innerHTML = html;
+    if (!pickC && used.length) pickC = used[0];
+    if (pickC) showChord(pickC, true);
+  }
+  $('gSheet').addEventListener('click', e => { const b = e.target.closest('button.gc'); if (b) showChord(parseChord(b.dataset.ch)); });
+  function showChord(c, quiet) {
+    if (!c) return;
+    pickC = c;
+    const root = (c.root + tr + 120) % 12, ivs = QINT[c.q];
+    const name = pretty(chordName(c, tr));
+    document.querySelectorAll('#gSheet button.gc, #gChips .gchip').forEach(b => b.classList.toggle('on', b.textContent === name));
+    $('gName').innerHTML = esc(name) + '<small>' + esc(pretty(nameOf(root)) + ' ' + QWORD[c.q]) + (c.bass != null ? esc(', ' + pretty(nameOf(c.bass + tr)) + ' in the bass') : '') + '</small>';
+    $('gNotes').innerHTML = ivs.map(v => '<span class="chip ' + (v === 0 ? 'root' : '') + '"><b>' + esc(pretty(nameOf(root + v))) + '</b>' + (IVW[v] === 'R' ? 'root' : IVW[v]) + '</span>').join('');
+    const shape = guitarShape(root, c.q);
+    $('gGuitar').innerHTML = shape ? guitarSvg(shape, root) + '<div class="gcap">' + shape.kind + ' · ' + shape.frets.map(f => f == null ? 'x' : f).join(' ') + '</div>' : '<div class="gcap">No common shape for this one yet.</div>';
+    const base = root <= 7 ? 60 + root : 48 + root, right = ivs.map(v => base + v);
+    const lpc = c.bass != null ? (c.bass + tr + 120) % 12 : root, left = base - 12 + ((lpc - root + 12) % 12);
+    const pmid = [left].concat(right);
+    $('gPiano').innerHTML = pianoSvg(pmid, root) + '<div class="gcap">Right hand: ' + ivs.map(v => pretty(nameOf(root + v))).join(' ') + (c.bass != null ? '. Left hand: ' + pretty(nameOf(c.bass + tr)) : '. Left hand: ' + pretty(nameOf(root)) + ' an octave lower') + '</div>';
+    $('gHearG').onclick = () => { if (shape) hear(shape.frets.map((f, s) => f == null ? null : LOWS[s] + f).filter(m => m != null), true); };
+    $('gHearP').onclick = () => hear(pmid, false);
+    if (!quiet) $('gChordCard').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  }
+  $('gList').addEventListener('change', e => { curSong = e.target.value; tr = 0; pickC = null; drawSong(); });
+  $('gDown').addEventListener('click', () => { tr = tr - 1 <= -12 ? 0 : tr - 1; drawSong(); });
+  $('gUp').addEventListener('click', () => { tr = tr + 1 >= 12 ? 0 : tr + 1; drawSong(); });
+  $('gFlats').addEventListener('change', e => { songFlats = e.target.checked; drawSong(); });
+  function openEditor(isNew) {
+    editing = true; $('gEdit').hidden = false;
+    const s = isNew ? { title: '', text: '' } : song();
+    $('gTitleIn').value = s.title; $('gTextIn').value = s.text;
+    $('gEdit').dataset.new = isNew ? '1' : '';
+    $('gDel').hidden = isNew;
+    $('gTitleIn').focus();
+  }
+  $('gNew').addEventListener('click', () => openEditor(true));
+  $('gEditBtn').addEventListener('click', () => openEditor(false));
+  $('gCancel').addEventListener('click', () => { $('gEdit').hidden = true; });
+  $('gSave').addEventListener('click', () => {
+    const title = $('gTitleIn').value.trim() || 'Untitled song', text = $('gTextIn').value;
+    if ($('gEdit').dataset.new) { const s = { id: 's' + Date.now(), title, text }; songs.push(s); curSong = s.id; }
+    else { const s = song(); s.title = title; s.text = text; }
+    saveSongs(); $('gEdit').hidden = true; tr = 0; pickC = null; drawSongList(); drawSong();
+  });
+  let delArmed = 0;
+  $('gDel').addEventListener('click', () => {
+    if (Date.now() - delArmed > 3000) { delArmed = Date.now(); $('gDel').textContent = 'Tap again to delete'; setTimeout(() => { $('gDel').textContent = 'Delete song'; }, 3000); return; }
+    songs = songs.filter(s => s.id !== curSong); if (!songs.length) songs = [SAMPLE];
+    curSong = songs[0].id; saveSongs(); $('gEdit').hidden = true; pickC = null; drawSongList(); drawSong();
+  });
+  drawSongList(); drawSong();
 
   // Test hook: lets a page script feed readings as if they came from the mic
   window.__fretboardEarFeed = r => { if (onReading) onReading(r); };
